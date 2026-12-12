@@ -1,0 +1,54 @@
+<!--
+  LEGACY PROJECT CARD — reference only, not included by any page.
+
+  This is the card format the homepage used before the December 2026 redesign.
+  It is kept here so it can be restored by copy-paste. To use it:
+
+    1. copy the block below into the <!-- Work cards --> section of index.html
+    2. fill in the cover, title, description, two result bullets, Role and Skills
+    3. on the two converted cards only, the un-collapsed card is an <a> wrapping
+       a div; the others are plain divs, so keep the wrapper shape you find
+    4. rebuild the CSS: npx @tailwindcss/cli -i ./assets/css/main.css -o ./dist/output.css
+
+  Differences from the current format:
+    - title is text-3xl (30px) and sits alone; no small app-name line, no tagline
+    - a two-bullet result list (✦ + a font-semibold lead) rather than a cover chip
+    - a Role / Skills meta column on the right, in a md:flex row
+    - the description is capped at md:w-6/8
+    - left aligned; no text-center on the card
+
+  Tab membership still comes from data-category (whitespace separated), and
+  cards that are not in Featured keep the `hidden` class.
+-->
+<div class="hidden group transition-all duration-300 hover:-translate-y-4 mb-20" data-category="product-design">
+  <img src="assets/images/PROJECT/cover-PROJECT.webp" alt="Placeholder cover" class="rounded-xl mb-7 w-full h-80 object-cover object-top"/>
+  <h3 class="text-3xl font-semibold text-gray-800 mb-4">PROJECT TITLE</h3>
+
+  <div class="md:flex md:justify-between md:gap-8">
+    <!-- Left Content -->
+    <div class="md:w-6/8">
+      <p class="text-base text-gray-800 leading-relaxed mb-6">
+        One or two sentences describing the project.
+      </p>
+      <ul class="space-y-3 text-base text-gray-800">
+        <li>✦ <span class="font-semibold">First result</span> with its supporting detail.</li>
+        <li>✦ <span class="font-semibold">Second result</span> with its supporting detail.</li>
+      </ul>
+    </div>
+
+    <!-- Right Meta -->
+    <div class="md:w-2/8 mt-6 md:mt-0 text-sm text-gray-800">
+      <div class="mb-6">
+        <p class="text-gray-400 font-medium mb-2">Role</p>
+        <p>Role name</p>
+      </div>
+      <div>
+        <p class="text-gray-400 font-medium mb-2">Skills</p>
+        <ul class="list-none space-y-0.5">
+          <li>First skill</li>
+          <li>Second skill</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
