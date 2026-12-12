@@ -14,10 +14,19 @@
 
 /* Headings */
 .ghost-content h2 {
-  @apply text-2xl font-bold text-gray-800 mb-3;
+  @apply text-3xl font-bold text-gray-800 mb-3;
 }
 .ghost-content h3 {
+  @apply text-2xl font-bold text-gray-800 mb-3;
+}
+.ghost-content h4 {
+  @apply text-xl font-bold text-gray-800 mb-3;
+}
+.ghost-content h5 {
   @apply text-lg font-bold text-gray-800 mb-3;
+}
+.ghost-content h6 {
+  @apply text-lg font-bold text-gray-400 mb-3;
 }
 
 /* Paragraphs and Lists */
