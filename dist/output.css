@@ -809,8 +809,8 @@
   }
 }
 .ghost-content {
-  font-size: var(--text-base);
-  line-height: var(--tw-leading, var(--text-base--line-height));
+  font-size: var(--text-lg);
+  line-height: var(--tw-leading, var(--text-lg--line-height));
   --tw-leading: var(--leading-relaxed);
   line-height: var(--leading-relaxed);
   color: var(--color-gray-800);
@@ -942,8 +942,8 @@
   padding-inline: calc(var(--spacing) * 2);
   padding-block: calc(var(--spacing) * 1);
   font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  line-height: var(--tw-leading, var(--text-sm--line-height));
+  font-size: var(--text-base);
+  line-height: var(--tw-leading, var(--text-base--line-height));
   color: var(--color-gray-800);
 }
 .ghost-content .kg-card.kg-html-card {

@@ -9,7 +9,7 @@
 
 /* Ghost Content Styles */
 .ghost-content {
-  @apply text-gray-800 leading-relaxed text-base;
+  @apply text-gray-800 leading-relaxed text-lg;
 }
 
 /* Headings */
@@ -89,7 +89,7 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 .ghost-content code:not(pre code) {
-  @apply bg-gray-100 rounded px-2 py-1 text-sm font-mono text-gray-800;
+  @apply bg-gray-100 rounded px-2 py-1 text-base font-mono text-gray-800;
 }
 
 /* HTML Cards (for custom HTML blocks) */
