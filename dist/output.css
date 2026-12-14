@@ -660,6 +660,9 @@
     --tw-tracking: var(--tracking-wide);
     letter-spacing: var(--tracking-wide);
   }
+  .text-pretty {
+    text-wrap: pretty;
+  }
   .text-blue-600 {
     color: var(--color-blue-600);
   }
