@@ -7,8 +7,14 @@
   var tip = document.createElement("div");
   tip.setAttribute("role", "tooltip");
   tip.className =
-    "pointer-events-none fixed left-0 top-0 z-50 max-w-xs rounded-xl bg-gray-800 px-4 py-2 " +
-    "text-base font-medium text-white opacity-0 transition-opacity duration-150";
+    "pointer-events-none fixed left-0 top-0 z-50 flex max-w-xs items-center gap-1.5 rounded-xl " +
+    "bg-gray-800 px-4 py-2 text-base font-medium text-white opacity-0 transition-opacity duration-150";
+  tip.innerHTML =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+    'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 shrink-0" aria-hidden="true">' +
+    '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>' +
+    '<path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span></span>';
+  var label = tip.querySelector("span");
   document.body.appendChild(tip);
 
   var OFFSET_X = 14, OFFSET_Y = 18, EDGE = 12;
@@ -24,7 +30,7 @@
 
   cards.forEach(function (card) {
     card.addEventListener("mouseenter", function (e) {
-      tip.textContent = card.getAttribute("data-tooltip");
+      label.textContent = card.getAttribute("data-tooltip");
       place(e);
       tip.style.opacity = "1";
     });
