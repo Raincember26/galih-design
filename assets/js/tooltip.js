@@ -7,7 +7,7 @@
   var tip = document.createElement("div");
   tip.setAttribute("role", "tooltip");
   tip.className =
-    "pointer-events-none fixed left-0 top-0 z-50 max-w-xs rounded-xl bg-gray-900 px-4 py-2 " +
+    "pointer-events-none fixed left-0 top-0 z-50 max-w-xs rounded-xl bg-gray-800 px-4 py-2 " +
     "text-base font-medium text-white opacity-0 transition-opacity duration-150";
   document.body.appendChild(tip);
 
