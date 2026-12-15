@@ -3,6 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Set the theme before first paint so it never flashes the wrong way.
+      (function () {
+        var saved = localStorage.getItem('theme');
+        var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
+      })();
+    </script>
     <title>Galih, UX Designer</title>
     <meta name="description" content="Hai, I'm Galih. Senior UX Designer with over 6+ years of hands-on experience, bring a wealth of expertise in shaping innovative solutions across diverse industries." />
     <link rel="icon" href="./assets/images/favicon.png" type="image/x-icon">
@@ -11,22 +19,29 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBJTWRP17R"></script>
     <script src="assets/js/ga.js"></script>
   </head>
-  <body class="pt-30 bg-gray-100">
+  <body class="pt-30 bg-gray-100 dark:bg-[#1c1c1e]">
   
     <!-- Header start here -->
-    <div class="fixed top-0 left-0 w-full z-50 bg-gradient-to-b from-gray-100 via-gray-100 to-transparent">
-        <header class="max-w-[660px] mx-auto px-4 py-10 flex justify-between items-center text-base text-gray-800">
+    <div class="fixed top-0 left-0 w-full z-50 bg-gradient-to-b from-gray-100 dark:from-[#1c1c1e] via-gray-100 dark:via-[#1c1c1e] to-transparent">
+        <header class="max-w-[660px] mx-auto px-4 py-10 flex justify-between items-center text-base text-gray-800 dark:text-gray-100">
         
           <!-- Logo -->
           <a href="/" class="block shrink-0" aria-label="Galih Putra, home">
             <img src="/assets/images/profile-picture/profile-dark.webp" alt="Galih Putra"
-                 width="60" height="60" class="w-[60px] h-[60px] object-cover">
+                 width="60" height="60" class="w-[60px] h-[60px] object-cover dark:hidden">
+            <img src="/assets/images/profile-picture/profile-light.webp" alt="Galih Putra"
+                 width="60" height="60" class="w-[60px] h-[60px] object-cover hidden dark:block">
           </a>
 
         <!-- Navigation -->
           <nav class="flex space-x-6">
-            <a href="index.html" class="relative font-semibold text-gray-800">DESIGN <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-gray-800"></span></a>
-            <a href="blog.html" class="font-semibold text-gray-400 hover:text-gray-800">THOUGHT</a>
+            <a href="index.html" class="relative font-semibold text-gray-800 dark:text-gray-100">DESIGN <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-gray-800 dark:bg-gray-100"></span></a>
+            <a href="blog.html" class="font-semibold text-gray-400 hover:text-gray-800 dark:hover:text-gray-100">THOUGHT</a>
+            <button type="button" id="theme-toggle" aria-label="Switch to dark theme"
+                    class="text-gray-400 hover:text-gray-800 dark:hover:text-gray-100 dark:text-gray-400 transition-colors duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 hidden dark:block" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+            </button>
             </nav>
         </header>
     </div>
@@ -37,18 +52,18 @@
       
       <p class="text-2xl leading-relaxed mb-8">
         <span class="text-gray-400">Hai,</span>
-        <span class="text-gray-800">I'm Galih</span>
+        <span class="text-gray-800 dark:text-gray-100">I'm Galih</span>
         <span class="text-gray-400">(ガリ)</span>
       </p>
       <p class="text-2xl leading-relaxed mb-8 text-pretty">
-        <span class="text-gray-400">Jakarta-based <span class="text-gray-800">Product Designer</span>, currently at
-          <span class="text-gray-800">SALT</span> shaping digital products across industries. With
-          <span class="text-gray-800">7+ years of experience</span>, I work at the intersection of product thinking, user
+        <span class="text-gray-400">Jakarta-based <span class="text-gray-800 dark:text-gray-100">Product Designer</span>, currently at
+          <span class="text-gray-800 dark:text-gray-100">SALT</span> shaping digital products across industries. With
+          <span class="text-gray-800 dark:text-gray-100">7+ years of experience</span>, I work at the intersection of product thinking, user
           experience, and technology, turning ideas into production-ready.</span>
       </p>
       <p class="text-2xl text-gray-400 leading-relaxed text-pretty">
-        While also exploring <span class="text-gray-800">AI-driven workflows</span> and bridging the gap between
-        <span class="text-gray-800">design and engineering</span> as I try to evolve into UX engineer.
+        While also exploring <span class="text-gray-800 dark:text-gray-100">AI-driven workflows</span> and bridging the gap between
+        <span class="text-gray-800 dark:text-gray-100">design and engineering</span> as I try to evolve into UX engineer.
       </p>
 
     </main>
@@ -70,12 +85,12 @@
         <a href="/work/norsesight.html" rel="noopener" class="block group transition-all duration-300 hover:-translate-y-4 mb-22 text-center" data-category="featured branding">
             <div class="relative">
               <img src="/assets/images/norsesight/cover-norsesight.webp" alt="Placeholder" class="rounded-3xl mb-7 w-full h-80 object-cover object-center"/>
-              <span class="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white bg-black/40 backdrop-blur-md px-4 py-1.5 text-base font-semibold text-white"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M16 7h6v6"></path><path d="m22 7-8.5 8.5-5-5L2 17"></path></svg> +24% Brand Awareness</span>
+              <span class="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white dark:border-white/40 bg-black/40 dark:bg-white/20 backdrop-blur-md px-4 py-1.5 text-base font-semibold text-white dark:text-gray-900"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M16 7h6v6"></path><path d="m22 7-8.5 8.5-5-5L2 17"></path></svg> +24% Brand Awareness</span>
             </div>
           <p class="text-xl font-medium text-gray-400 mb-2">Norsesight</p>
-          <h3 class="text-3xl font-semibold text-gray-800 mb-4">One identity for a connected ecosystem</h3>
+          <h3 class="text-3xl font-semibold text-gray-800 dark:text-gray-100 mb-4">One identity for a connected ecosystem</h3>
 
-          <p class="text-lg text-gray-800 leading-relaxed">
+          <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
             I led the brand and product design for Norsesight, creating a cohesive identity across four cybersecurity products.
           </p>
         </a>
@@ -83,13 +98,13 @@
         <div class="hidden group transition-all duration-300 hover:-translate-y-4 mb-22 text-center" data-tooltip="Coming soon" data-category="product-design">
           <div class="relative">
             <img src="assets/images/niro/cover-niro.webp" alt="Placeholder cover" class="rounded-3xl mb-7 w-full h-80 object-cover object-top"/>
-            <span class="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white bg-black/40 backdrop-blur-md px-4 py-1.5 text-base font-semibold text-white"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"></path><path d="M20.054 15.987H3.946"></path></svg> 4+ Platform on single ecosystem</span>
+            <span class="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white dark:border-white/40 bg-black/40 dark:bg-white/20 backdrop-blur-md px-4 py-1.5 text-base font-semibold text-white dark:text-gray-900"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"></path><path d="M20.054 15.987H3.946"></path></svg> 4+ Platform on single ecosystem</span>
           
             </div>
           <p class="text-xl font-medium text-gray-400 mb-2">Niro</p>
-          <h3 class="text-3xl font-semibold text-gray-800 mb-4">Designing software development lifecycle</h3>
+          <h3 class="text-3xl font-semibold text-gray-800 dark:text-gray-100 mb-4">Designing software development lifecycle</h3>
 
-          <p class="text-lg text-gray-800 leading-relaxed">
+          <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
             Led the end-to-end design of Niro’s product ecosystem, bringing 4+ platforms into one unified workspace for software teams.
           </p>
         </div>
@@ -98,12 +113,12 @@
           <div class="group transition-all duration-300 hover:-translate-y-4 mb-22 text-center">
             <div class="relative">
               <img src="/assets/images/hono/cover-hono.webp" alt="Placeholder" class="rounded-3xl mb-7 w-full h-80 object-cover object-center"/>
-              <span class="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white bg-black/40 backdrop-blur-md px-4 py-1.5 text-base font-semibold text-white"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg> +83% Onboarding Completion</span>
+              <span class="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white dark:border-white/40 bg-black/40 dark:bg-white/20 backdrop-blur-md px-4 py-1.5 text-base font-semibold text-white dark:text-gray-900"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg> +83% Onboarding Completion</span>
             </div>
             <p class="text-xl font-medium text-gray-400 mb-2">HONO</p>
-            <h3 class="text-3xl font-semibold text-gray-800 mb-4">Connecting people behind social impact</h3>
+            <h3 class="text-3xl font-semibold text-gray-800 dark:text-gray-100 mb-4">Connecting people behind social impact</h3>
 
-            <p class="text-lg text-gray-800 leading-relaxed">
+            <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
               Led the 0-to-1 design of HONO, a networking platform for the social impact community. From user research to launch.
             </p>
           </div>
@@ -112,13 +127,13 @@
         <div class="group transition-all duration-300 hover:-translate-y-4 mb-22 text-center" data-tooltip="Coming soon" data-category="featured product-design">
           <div class="relative">
             <img src="/assets/images/digipos/cover-digipos.webp" alt="Placeholder" class="rounded-3xl mb-7 w-full h-80 object-cover object-center"/>
-            <span class="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white bg-black/40 backdrop-blur-md px-4 py-1.5 text-base font-semibold text-white"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"></path><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"></path><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"></path></svg> 78% Reduction in failed transactions</span>
+            <span class="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white dark:border-white/40 bg-black/40 dark:bg-white/20 backdrop-blur-md px-4 py-1.5 text-base font-semibold text-white dark:text-gray-900"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"></path><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"></path><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"></path></svg> 78% Reduction in failed transactions</span>
           
             </div>
           <p class="text-xl font-medium text-gray-400 mb-2">Digipos</p>
-          <h3 class="text-3xl font-semibold text-gray-800 mb-4">Enabling small telco retailers to grow</h3>
+          <h3 class="text-3xl font-semibold text-gray-800 dark:text-gray-100 mb-4">Enabling small telco retailers to grow</h3>
 
-          <p class="text-lg text-gray-800 leading-relaxed">
+          <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
             Led the end-to-end redesign of Telkomsel’s DigiPOS platform, improving the experience across its Reseller, Salesforce, and operational dashboard.
           </p>
         </div>
@@ -126,13 +141,13 @@
         <div class="hidden group transition-all duration-300 hover:-translate-y-4 mb-22 text-center" data-tooltip="Coming soon" data-category="product-design">
           <div class="relative">
             <img src="assets/images/orbit/cover-orbit.webp" alt="Placeholder cover" class="rounded-3xl mb-7 w-full h-80 object-cover object-top"/>
-            <span class="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white bg-black/40 backdrop-blur-md px-4 py-1.5 text-base font-semibold text-white"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Coming Soon</span>
+            <span class="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white dark:border-white/40 bg-black/40 dark:bg-white/20 backdrop-blur-md px-4 py-1.5 text-base font-semibold text-white dark:text-gray-900"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Coming Soon</span>
           
             </div>
           <p class="text-xl font-medium text-gray-400 mb-2">MyOrbit</p>
-          <h3 class="text-3xl font-semibold text-gray-800 mb-4">Making employee benefits more accessible</h3>
+          <h3 class="text-3xl font-semibold text-gray-800 dark:text-gray-100 mb-4">Making employee benefits more accessible</h3>
 
-          <p class="text-lg text-gray-800 leading-relaxed">
+          <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
             Designed MyOrbit’s employee purchase program, giving employees easy access to Orbit products and exclusive deals.
           </p>
         </div>
@@ -140,13 +155,13 @@
         <div class="hidden group transition-all duration-300 hover:-translate-y-4 mb-22 text-center" data-tooltip="Coming soon" data-category="product-design">
           <div class="relative">
             <img src="assets/images/telkomsel-b2b/cover-telkomsel-b2b.webp" alt="Placeholder cover" class="rounded-3xl mb-7 w-full h-80 object-cover object-top"/>
-            <span class="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white bg-black/40 backdrop-blur-md px-4 py-1.5 text-base font-semibold text-white"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M16 7h6v6"></path><path d="m22 7-8.5 8.5-5-5L2 17"></path></svg> $100K+ Efficiency Value</span>
+            <span class="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white dark:border-white/40 bg-black/40 dark:bg-white/20 backdrop-blur-md px-4 py-1.5 text-base font-semibold text-white dark:text-gray-900"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M16 7h6v6"></path><path d="m22 7-8.5 8.5-5-5L2 17"></path></svg> $100K+ Efficiency Value</span>
           
             </div>
           <p class="text-xl font-medium text-gray-400 mb-2">Telkomsel B2B Platform</p>
-          <h3 class="text-3xl font-semibold text-gray-800 mb-4">A Better way to manage B2B services</h3>
+          <h3 class="text-3xl font-semibold text-gray-800 dark:text-gray-100 mb-4">A Better way to manage B2B services</h3>
 
-          <p class="text-lg text-gray-800 leading-relaxed">
+          <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
             Unified Telkomsel’s WEB2SMS and B2B2C services into one platform, simplifying package applications and streamlining daily operations.
           </p>
         </div>
@@ -154,13 +169,13 @@
         <div class="hidden group transition-all duration-300 hover:-translate-y-4 mb-22 text-center" data-tooltip="Coming soon" data-category="branding">
           <div class="relative">
             <img src="assets/images/niro-brand/cover-niro-brand.webp" alt="Placeholder cover" class="rounded-3xl mb-7 w-full h-80 object-cover object-center"/>
-            <span class="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white bg-black/40 backdrop-blur-md px-4 py-1.5 text-base font-semibold text-white"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Coming Soon</span>
+            <span class="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white dark:border-white/40 bg-black/40 dark:bg-white/20 backdrop-blur-md px-4 py-1.5 text-base font-semibold text-white dark:text-gray-900"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Coming Soon</span>
           
             </div>
           <p class="text-xl font-medium text-gray-400 mb-2">Niro Branding</p>
-          <h3 class="text-3xl font-semibold text-gray-800 mb-4">A New face for Niro's growing ecosystem</h3>
+          <h3 class="text-3xl font-semibold text-gray-800 dark:text-gray-100 mb-4">A New face for Niro's growing ecosystem</h3>
 
-          <p class="text-lg text-gray-800 leading-relaxed">
+          <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
             Develop Niro’s visual identity, creating a consistent brand system across its software products and ecosystem.
           </p>
         </div>
@@ -169,13 +184,13 @@
         <div class="hidden group transition-all duration-300 hover:-translate-y-4 mb-22 text-center" data-tooltip="Coming soon" data-category="exploration">
           <div class="relative">
             <img src="assets/images/nuke-design-systems/cover-nuke-ds.webp" alt="Placeholder cover" class="rounded-3xl mb-7 w-full h-80 object-cover object-top"/>
-            <span class="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white bg-black/40 backdrop-blur-md px-4 py-1.5 text-base font-semibold text-white"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg> 1.5x Faster design-to-delivery</span>
+            <span class="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white dark:border-white/40 bg-black/40 dark:bg-white/20 backdrop-blur-md px-4 py-1.5 text-base font-semibold text-white dark:text-gray-900"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg> 1.5x Faster design-to-delivery</span>
           
             </div>
           <p class="text-xl font-medium text-gray-400 mb-2">Nuke Design Systems by Niro</p>
-          <h3 class="text-3xl font-semibold text-gray-800 mb-4">Making design systems work at scale</h3>
+          <h3 class="text-3xl font-semibold text-gray-800 dark:text-gray-100 mb-4">Making design systems work at scale</h3>
 
-          <p class="text-lg text-gray-800 leading-relaxed">
+          <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
             Built Nuke, a scalable design system that keeps designers and front-end engineers aligned through consistent components and workflows.
           </p>
         </div>
@@ -183,13 +198,13 @@
         <div class="hidden group transition-all duration-300 hover:-translate-y-4 mb-22 text-center" data-tooltip="Coming soon" data-category="exploration">
           <div class="relative">
             <img src="assets/images/project-ops/designing-project-ops.webp" alt="Placeholder cover" class="rounded-3xl mb-7 w-full h-80 object-cover object-top"/>
-            <span class="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white bg-black/40 backdrop-blur-md px-4 py-1.5 text-base font-semibold text-white"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Coming Soon</span>
+            <span class="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white dark:border-white/40 bg-black/40 dark:bg-white/20 backdrop-blur-md px-4 py-1.5 text-base font-semibold text-white dark:text-gray-900"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Coming Soon</span>
           
             </div>
           <p class="text-xl font-medium text-gray-400 mb-2">Designing Project Ops</p>
-          <h3 class="text-3xl font-semibold text-gray-800 mb-4">Rethinking the way design teams work</h3>
+          <h3 class="text-3xl font-semibold text-gray-800 dark:text-gray-100 mb-4">Rethinking the way design teams work</h3>
 
-          <p class="text-lg text-gray-800 leading-relaxed">
+          <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
             Led the team in building an operational design workflow to improve productivity, streamline processes, and strengthen team collaboration.
           </p>
         </div>
@@ -205,7 +220,7 @@
         <h2 class="text-lg font-bold text-gray-400 mb-6 tracking-wide">ABOUT ME</h2>
         
         <!-- Content -->
-        <div class="space-y-6 text-gray-800 text-lg">
+        <div class="space-y-6 text-gray-800 dark:text-gray-100 text-lg">
           <p class="leading-relaxed">
             I’m the kind of person who has a lot of interests.
           </p>
@@ -217,10 +232,10 @@
           
           <!-- Social Links -->
           <div class="pt-4">
-            <a href="mailto:haylogalih@gmail.com" target="_blank" class="inline-flex w-[67px] items-center justify-center gap-1 mr-10 text-gray-800 hover:text-gray-900 hover:font-bold transition">Email <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
-            <a href="https://www.linkedin.com/in/galihputra26/" target="_blank" class="inline-flex w-[94px] items-center justify-center gap-1 mr-10 text-gray-800 hover:text-gray-900 hover:font-bold transition">LinkedIn <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
-            <a href="https://medium.com/@galihputra26" target="_blank" class="inline-flex w-[90px] items-center justify-center gap-1 mr-10 text-gray-800 hover:text-gray-900 hover:font-bold transition">Medium <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
-            <a href="https://docs.google.com/document/d/1vhasNT-yY3u61SPTD0HinDPA9PdAYURqAzUzEzsmOyI/edit?usp=sharing" target="_blank" class="inline-flex w-[91px] items-center justify-center gap-1 text-gray-800 hover:text-gray-900 hover:font-bold transition">Resume <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a href="mailto:haylogalih@gmail.com" target="_blank" class="inline-flex w-[67px] items-center justify-center gap-1 mr-10 text-gray-800 dark:text-gray-100 hover:text-gray-900 dark:hover:text-gray-100 hover:font-bold transition">Email <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a href="https://www.linkedin.com/in/galihputra26/" target="_blank" class="inline-flex w-[94px] items-center justify-center gap-1 mr-10 text-gray-800 dark:text-gray-100 hover:text-gray-900 dark:hover:text-gray-100 hover:font-bold transition">LinkedIn <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a href="https://medium.com/@galihputra26" target="_blank" class="inline-flex w-[90px] items-center justify-center gap-1 mr-10 text-gray-800 dark:text-gray-100 hover:text-gray-900 dark:hover:text-gray-100 hover:font-bold transition">Medium <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a href="https://docs.google.com/document/d/1vhasNT-yY3u61SPTD0HinDPA9PdAYURqAzUzEzsmOyI/edit?usp=sharing" target="_blank" class="inline-flex w-[91px] items-center justify-center gap-1 text-gray-800 dark:text-gray-100 hover:text-gray-900 dark:hover:text-gray-100 hover:font-bold transition">Resume <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
           </div>
         </div>
       </div>
@@ -229,5 +244,6 @@
 
     <script src="assets/js/projects.js"></script>
     <script src="assets/js/tooltip.js"></script>
+    <script src="/assets/js/theme.js"></script>
 </body>
 </html>

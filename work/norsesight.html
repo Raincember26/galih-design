@@ -3,6 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Set the theme before first paint so it never flashes the wrong way.
+      (function () {
+        var saved = localStorage.getItem('theme');
+        var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
+      })();
+    </script>
     <title>Norsesight — Galih, UX Designer</title>
     <meta name="description" content="Norsesight is a cybersecurity platform with a growing product ecosystem. Building a sub-brand identity system for Norsesight, Aigis, Enigma and Omni, plus a new interface design language." />
     <link rel="icon" href="../assets/images/favicon.png" type="image/x-icon">
@@ -11,22 +19,29 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBJTWRP17R"></script>
     <script src="../assets/js/ga.js"></script>
   </head>
-  <body class="pt-30 bg-gray-100">
+  <body class="pt-30 bg-gray-100 dark:bg-[#1c1c1e]">
 
     <!-- Header start here -->
-    <div class="fixed top-0 left-0 w-full z-50 bg-gradient-to-b from-gray-100 via-gray-100 to-transparent">
-        <header class="max-w-[660px] mx-auto px-4 py-10 flex justify-between items-center text-base text-gray-800">
+    <div class="fixed top-0 left-0 w-full z-50 bg-gradient-to-b from-gray-100 dark:from-[#1c1c1e] via-gray-100 dark:via-[#1c1c1e] to-transparent">
+        <header class="max-w-[660px] mx-auto px-4 py-10 flex justify-between items-center text-base text-gray-800 dark:text-gray-100">
 
           <!-- Logo -->
           <a href="/" class="block shrink-0" aria-label="Galih Putra, home">
             <img src="/assets/images/profile-picture/profile-dark.webp" alt="Galih Putra"
-                 width="60" height="60" class="w-[60px] h-[60px] object-cover">
+                 width="60" height="60" class="w-[60px] h-[60px] object-cover dark:hidden">
+            <img src="/assets/images/profile-picture/profile-light.webp" alt="Galih Putra"
+                 width="60" height="60" class="w-[60px] h-[60px] object-cover hidden dark:block">
           </a>
 
         <!-- Navigation -->
           <nav class="flex space-x-6">
-            <a href="../index.html" class="relative font-semibold text-gray-800">DESIGN <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-gray-800"></span></a>
-            <a href="../blog.html" class="font-semibold text-gray-400 hover:text-gray-800">THOUGHT</a>
+            <a href="../index.html" class="relative font-semibold text-gray-800 dark:text-gray-100">DESIGN <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-gray-800 dark:bg-gray-100"></span></a>
+            <a href="../blog.html" class="font-semibold text-gray-400 hover:text-gray-800 dark:hover:text-gray-100">THOUGHT</a>
+            <button type="button" id="theme-toggle" aria-label="Switch to dark theme"
+                    class="text-gray-400 hover:text-gray-800 dark:hover:text-gray-100 dark:text-gray-400 transition-colors duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 hidden dark:block" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+            </button>
             </nav>
         </header>
     </div>
@@ -52,16 +67,16 @@
               <span class="mr-2">•</span>
               <p class="mr-2">Cyber Security</p>
               <span class="mr-2">•</span>
-              <a href="https://norsesight.ai" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-gray-400 hover:text-gray-800 transition-colors duration-300"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"w-4 h-4" aria-hidden="true"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"></path><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"></path><path d="m9 15 6-6"></path></svg>norsesight.ai</a>
+              <a href="https://norsesight.ai" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-gray-400 hover:text-gray-800 dark:hover:text-gray-100 transition-colors duration-300"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"w-4 h-4" aria-hidden="true"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"></path><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"></path><path d="m9 15 6-6"></path></svg>norsesight.ai</a>
             </div>
-      <h1 class="text-5xl font-semibold text-gray-800">Norsesight</h1>
+      <h1 class="text-5xl font-semibold text-gray-800 dark:text-gray-100">Norsesight</h1>
       <p class="text-xl text-gray-400 mt-3">One identity for a connected ecosystem</p>
     </div>
     <!-- Title end here -->
 
     <!-- Short Starter -->
     <div class="max-w-[660px] mx-auto px-4 mb-8">
-      <p class="text-lg text-gray-800 leading-relaxed">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
         I led the brand and product design for Norsesight, creating a cohesive identity across four cybersecurity products. The work spanned brand architecture, website design, and a redesigned dashboard experience.
       </p>
     </div>
@@ -75,19 +90,19 @@
 
     <!-- Project Overview panel start -->
     <div class="max-w-[660px] mx-auto px-4 mb-16">
-      <div class="bg-gray-200 rounded-3xl p-8 md:p-10">
+      <div class="bg-gray-200 dark:bg-gray-800 rounded-3xl p-8 md:p-10">
 
         <!-- Project Overview -->
         <div class="mb-8">
-          <h2 class="text-2xl font-bold text-gray-800 mb-4">
+          <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">
             Overview
           </h2>
 
-          <p class="text-lg font-normal text-gray-800 leading-relaxed mb-4">
+          <p class="text-lg font-normal text-gray-800 dark:text-gray-100 leading-relaxed mb-4">
             Norsesight is a cybersecurity company building solutions to help organizations manage and respond to security threats. As its product ecosystem grew, it needed a unified identity that connected the brand while giving each product its own character.
           </p>
 
-          <p class="text-lg font-normal text-gray-800 leading-relaxed">
+          <p class="text-lg font-normal text-gray-800 dark:text-gray-100 leading-relaxed">
             I developed the brand identity and digital experience for Norsesight and its three products: Aigis, Enigma, and Omni, covering brand architecture, logo design, visual guidelines, website, and product interfaces.
           </p>
         </div>
@@ -96,29 +111,29 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-5 mb-8">
 
           <div>
-            <p class="text-base font-normal text-gray-500 mb-1">Company</p>
-            <p class="text-lg font-normal text-gray-800">
+            <p class="text-base font-normal text-gray-500 dark:text-gray-400 mb-1">Company</p>
+            <p class="text-lg font-normal text-gray-800 dark:text-gray-100">
               Norsesight
             </p>
           </div>
 
           <div>
-            <p class="text-base font-normal text-gray-500 mb-1">Role</p>
-            <p class="text-lg font-normal text-gray-800">
+            <p class="text-base font-normal text-gray-500 dark:text-gray-400 mb-1">Role</p>
+            <p class="text-lg font-normal text-gray-800 dark:text-gray-100">
               Brand &amp; Product Designer
             </p>
           </div>
 
           <div>
-            <p class="text-base font-normal text-gray-500 mb-1">Timeline</p>
-            <p class="text-lg font-normal text-gray-800">
+            <p class="text-base font-normal text-gray-500 dark:text-gray-400 mb-1">Timeline</p>
+            <p class="text-lg font-normal text-gray-800 dark:text-gray-100">
               Q3 – Q4 2026
             </p>
           </div>
 
           <div>
-            <p class="text-base font-normal text-gray-500 mb-1">Industry</p>
-            <p class="text-lg font-normal text-gray-800">
+            <p class="text-base font-normal text-gray-500 dark:text-gray-400 mb-1">Industry</p>
+            <p class="text-lg font-normal text-gray-800 dark:text-gray-100">
               Cyber Security
             </p>
           </div>
@@ -126,14 +141,14 @@
 
         <!-- Scope of Work -->
         <div>
-          <h2 class="text-2xl font-bold text-gray-800 mb-4">
+          <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">
             Scope of Work
           </h2>
 
           <div class="flex flex-wrap gap-2">
-            <span class="bg-gray-300 text-gray-800 px-4 py-1.5 rounded-full text-base font-normal">Brand Architecture</span>
-            <span class="bg-gray-300 text-gray-800 px-4 py-1.5 rounded-full text-base font-normal">Visual Identity</span>
-            <span class="bg-gray-300 text-gray-800 px-4 py-1.5 rounded-full text-base font-normal">UX/UI</span>
+            <span class="bg-gray-300 dark:bg-gray-700 text-gray-800 dark:text-gray-100 px-4 py-1.5 rounded-full text-base font-normal">Brand Architecture</span>
+            <span class="bg-gray-300 dark:bg-gray-700 text-gray-800 dark:text-gray-100 px-4 py-1.5 rounded-full text-base font-normal">Visual Identity</span>
+            <span class="bg-gray-300 dark:bg-gray-700 text-gray-800 dark:text-gray-100 px-4 py-1.5 rounded-full text-base font-normal">UX/UI</span>
           </div>
         </div>
 
@@ -143,28 +158,28 @@
 
     <!-- Section Content -->
     <section class="max-w-[660px] mx-auto px-4 mb-16">
-      <h2 class="text-2xl font-bold text-gray-800 mb-4">The Challenge</h2>
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">The Challenge</h2>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         Norsesight initially had only one logo to represent the company, with no separate identities for its products. At that time, Aigis was its only product. However, as the company grew, new products were introduced, including Enigma (SIEM) and Omni (XDR).
       </p>
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         "A Growing Product Ecosystem Needed a Clearer Identity"
       </p>
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         With all products sharing the same identity, it became difficult to give each one a distinct character. I started thinking about how to create a visual identity for each product while keeping them connected to Norsesight as the main brand.
       </p>
     </section>
     
     <!-- Section Content -->
     <section class="max-w-[660px] mx-auto px-4 mb-8">
-      <h2 class="text-2xl font-bold text-gray-800 mb-4">Establishing the Brand Architecture</h2>
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">Establishing the Brand Architecture</h2>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         Before exploring the visual direction, I needed to figure out how each product would fit under the Norsesight brand.
       </p>
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         I looked at how companies like Atlassian organize their products, where each product has its own identity while still being part of a larger ecosystem. I wanted to bring a similar approach to Norsesight.
       </p>
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         Norsesight would remain the parent brand, with Aigis, Enigma, and Omni having their own visual identities. This way, each product could be recognized on its own while still feeling like part of the same family.
       </p>
     </section>
@@ -177,9 +192,9 @@
 
     <!-- Section Content -->
     <section class="max-w-[660px] mx-auto px-4 mb-8">
-      <h2 class="text-2xl font-bold text-gray-800 mb-4">Exploring the Visual Direction</h2>
-      <h3 class="text-xl font-bold text-gray-800 leading-relaxed mb-4">Building on the Existing Identity</h3>
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">Exploring the Visual Direction</h2>
+      <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100 leading-relaxed mb-4">Building on the Existing Identity</h3>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         When I started working on Norsesight's visual identity, the company already had an established logo built around an N-shaped shield. I decided to keep these two elements as the foundation of the redesign.
       </p>
     </section>
@@ -192,21 +207,21 @@
 
     <!-- Section Content -->
     <section class="max-w-[660px] mx-auto px-4 mb-8">
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         Rather than changing the symbol completely, I focused on refining what was already there. The shield and N monogram were recognizable parts of the brand, so I wanted to preserve that familiarity while improving the overall shape, proportions, and visual balance.
       </p>
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
        This approach allowed the new identity to feel like a natural evolution of the existing brand. The changes were focused on making the mark cleaner and more refined, without losing the visual elements people could already associate with Norsesight.
       </p>
     </section>
 
     <!-- Section Content -->
     <section class="max-w-[660px] mx-auto px-4 mb-8">
-      <h3 class="text-xl font-bold text-gray-800 leading-relaxed mb-4">Exploring the Product Identities</h3>
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100 leading-relaxed mb-4">Exploring the Product Identities</h3>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         With the main direction established, I started exploring how the shield concept could evolve into separate identities for Aigis, Enigma, and Omni.
       </p>
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
        Each product serves a different purpose, so I explored different shapes and interpretations to give each logo its own character. I wanted them to feel distinct when viewed individually, while still sharing a visual connection to Norsesight.
       </p>
     </section>
@@ -219,18 +234,18 @@
 
     <!-- Section Content -->
     <section class="max-w-[660px] mx-auto px-4 mb-16">
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
        After exploring several variations, I selected the concepts that best represented each product. These became the starting point for the next stage, where I refined their proportions and shapes through geometric construction.
       </p>
     </section>
 
     <!-- Section Content -->
     <section class="max-w-[660px] mx-auto px-4 mb-8">
-      <h2 class="text-2xl font-bold text-gray-800 mb-4">Finding the Right Proportions</h2>
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">Finding the Right Proportions</h2>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         Once I had the direction for each logo, I moved on to refining their shapes and proportions. I wanted each symbol to feel balanced on its own while keeping a consistent visual relationship with the rest of the brand family.
       </p>
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         I used geometric construction and the Golden Ratio as a guide throughout the process. Working with circles, curves, and geometric shapes helped me define the proportions of each symbol and refine the smaller details. Rather than following the grid too strictly, I used it as a reference to explore and adjust the forms until they felt right.
       </p>
     </section>
@@ -243,7 +258,7 @@
 
     <!-- Section Content -->
     <section class="max-w-[660px] mx-auto px-4 mb-8">
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         I created and refined the logos in Affinity Designer, where I could work closely with the shapes and their construction. Once the logo designs were established, I brought them into Figma to organize the brand assets and continue developing the visual system across Norsesight and its products.
       </p>
     </section>
@@ -256,18 +271,18 @@
 
     <!-- Section Content -->
     <section class="max-w-[660px] mx-auto px-4 mb-16">
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         After several rounds of refinement, the final logos started to take shape. Each had its own visual character, but they shared the same foundation and felt connected as part of the Norsesight ecosystem.
       </p>
     </section>
 
     <!-- Section Content -->
     <section class="max-w-[660px] mx-auto px-4 mb-8">
-      <h2 class="text-2xl font-bold text-gray-800 mb-4">Building the Brand System</h2>
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">Building the Brand System</h2>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         With the logos finalized, I moved on to building the visual system that would bring Norsesight and its products together.
       </p>
-      <p class="text-lg text-gray-800 leading-relaxed">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
         I started by defining the visual elements shared across the brand, including the color palette, typography, and supporting graphic elements. These would become the common foundation for all four identities, helping them feel connected even when used separately.
       </p>
     </section>
@@ -280,7 +295,7 @@
 
     <!-- Section Content -->
     <section class="max-w-[660px] mx-auto px-4 mb-8">
-      <p class="text-lg text-gray-800 leading-relaxed">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
         For the typography, I chose Plus Jakarta Sans as the starting point. I customized some of its letterforms to better match the visual style of the Norsesight logos, adjusting the shapes so the typography felt like a natural extension of the identity.
       </p>
     </section>
@@ -294,15 +309,15 @@
 
     <!-- Section Content -->
     <section class="max-w-[660px] mx-auto px-4 mb-16">
-      <p class="text-lg text-gray-800 leading-relaxed">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
         This helped create a closer connection between the logos and the text used across the brand, while keeping the typeface readable and practical for different applications
       </p>
     </section>
 
     <!-- Section Content -->
     <section class="max-w-[660px] mx-auto px-4 mb-8">
-      <h2 class="text-2xl font-bold text-gray-800 mb-4">Merging and Presenting</h2>
-      <p class="text-lg text-gray-800 leading-relaxed">
+      <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">Merging and Presenting</h2>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
         We arrived at the final identities for Norsesight and its three products: Aigis, Enigma, and Omni. Each logo has its own symbol and character, while sharing the shield-inspired concept and consistent visual style. The final result gives every product a recognizable identity and creates a stronger connection across the entire Norsesight brand family.
       </p>
     </section>
@@ -355,11 +370,11 @@
     
     <!-- Section Content -->
     <section class="max-w-[660px] mx-auto px-4 mb-8">
-      <h2 class="text-2xl font-bold text-gray-800 mb-4">Taking the Brand Into the Product Experience</h2>
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">Taking the Brand Into the Product Experience</h2>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         With the brand system in place, I started applying the visual identity to Norsesight's digital experiences.
       </p>
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         The website was one of the first touchpoints where the new identity came to life. I worked on translating the brand's visual language into the layout, typography, colors, and supporting graphics, making sure the website felt consistent with the identity we had established.
       </p>
     </section>
@@ -373,7 +388,7 @@
 
     <!-- Section Content -->
     <section class="max-w-[660px] mx-auto px-4 mb-8">
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         I also worked on the product dashboard redesign. Here, the challenge was applying the same visual direction to a more functional environment. The interface needed to support complex cybersecurity information while keeping the experience clear and easy to navigate.
       </p>
     </section>
@@ -387,18 +402,18 @@
 
     <!-- Section Content -->
     <section class="max-w-[660px] mx-auto px-4 mb-16">
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         Working across both experiences helped me see how the brand system could adapt to different needs, from introducing the company to users to supporting them in their day-to-day work.
       </p>
     </section>
 
     <!-- Section Content -->
     <section class="max-w-[660px] mx-auto px-4 mb-8">
-      <h2 class="text-2xl font-bold text-gray-800 mb-4">Bringing Depth to the Norsesight Identity</h2>
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">Bringing Depth to the Norsesight Identity</h2>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         I created a custom isometric command panel to bring more depth to the Norsesight visual identity. The concept was inspired by cybersecurity command centers, using a combination of interface elements and isometric forms to represent the environment Norsesight operates in.
       </p>
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         I designed the asset to work across two different contexts. On the landing page, it acts as a visual element that helps communicate the product's capabilities and gives the website a stronger visual presence.
       </p>
     </section>
@@ -411,7 +426,7 @@
 
     <!-- Section Content -->
     <section class="max-w-[660px] mx-auto px-4 mb-8">
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         Inside the dashboard, the same concept takes on a more functional role as part of the product interface. It becomes a visual component within the actual user experience, rather than simply serving as decoration.
       </p>
     </section>
@@ -424,24 +439,24 @@
 
     <!-- Section Content -->
     <section class="max-w-[660px] mx-auto px-4 mb-16">
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         Working on both applications meant considering how the same visual could adapt to different purposes while maintaining a consistent look and feel.
       </p>
     </section>
 
     <!-- Outcome start here -->
     <section class="max-w-[660px] mx-auto px-4 mb-16">
-      <h2 class="text-2xl font-bold text-gray-800 mb-4">The Outcome & Reflection</h2>
-          <ul class="space-y-3 text-lg text-gray-800 mb-8">
+      <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">The Outcome & Reflection</h2>
+          <ul class="space-y-3 text-lg text-gray-800 dark:text-gray-100 mb-8">
             <li>✦ <span class="font-semibold">4 Brand Identities</span> developed for Norsesight, Aigis, Enigma, and Omni, each with its own visual character under one brand architecture.</li>
             <li>✦ <span class="font-semibold">+24% Brand Awareness</span> Growth in branded searches as more potential clients discovered Norsesight.</li>
             <li>✦ <span class="font-semibold">+15% Qualified Leads</span> Increase in potential clients showing genuine interest in Norsesight's solutions.</li>
             <li>✦ <span class="font-semibold">+27% Website Engagement</span> Growth in visitors exploring Norsesight's products and security solutions.</li>
           </ul>
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         Working on Norsesight gave me the opportunity to work across branding and product design within one project. here's what I learn,
       </p>
-          <ul class="space-y-3 text-lg text-gray-800">
+          <ul class="space-y-3 text-lg text-gray-800 dark:text-gray-100">
             <li>✦ I learned how decisions made during brand development can carry through to the website and product interfaces, creating a more consistent experience across different touchpoints.</li>
             <li>✦ Working with four identities taught me how to build a shared visual direction without making every product look the same. Each needed its own character while staying connected to the parent brand.</li>
             <li>✦ Designing for both the landing page and dashboard taught me to consider how the same visual elements can serve different purposes depending on the context.</li>
@@ -451,8 +466,8 @@
      
     <!-- Back to home start here -->
     <section class="max-w-[660px] mx-auto px-4 mb-24">
-      <div class="border-t border-gray-200 pt-4">
-        <a href="/" class="inline-flex items-center gap-1 text-lg text-gray-400 hover:text-gray-800"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg> Back to home</a>
+      <div class="border-t border-gray-200 dark:border-gray-800 pt-4">
+        <a href="/" class="inline-flex items-center gap-1 text-lg text-gray-400 hover:text-gray-800 dark:hover:text-gray-100"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg> Back to home</a>
       </div>
     </section>
     <!-- Back to home end here -->
@@ -465,7 +480,7 @@
         <h2 class="text-lg font-bold text-gray-400 mb-6 tracking-wide">ABOUT ME</h2>
 
         <!-- Content -->
-        <div class="space-y-6 text-gray-800 text-lg">
+        <div class="space-y-6 text-gray-800 dark:text-gray-100 text-lg">
           <p class="leading-relaxed">
             I’m the kind of person who has a lot of interests.
           </p>
@@ -478,15 +493,16 @@
 
           <!-- Social Links -->
           <div class="pt-4">
-            <a href="mailto:haylogalih@gmail.com" target="_blank" class="inline-flex w-[67px] items-center justify-center gap-1 mr-10 text-gray-800 hover:text-gray-900 hover:font-bold transition">Email <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
-            <a href="https://www.linkedin.com/in/galihputra26/" target="_blank" class="inline-flex w-[94px] items-center justify-center gap-1 mr-10 text-gray-800 hover:text-gray-900 hover:font-bold transition">LinkedIn <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
-            <a href="https://medium.com/@galihputra26" target="_blank" class="inline-flex w-[90px] items-center justify-center gap-1 mr-10 text-gray-800 hover:text-gray-900 hover:font-bold transition">Medium <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
-            <a href="https://docs.google.com/document/d/1vhasNT-yY3u61SPTD0HinDPA9PdAYURqAzUzEzsmOyI/edit?usp=sharing" target="_blank" class="inline-flex w-[91px] items-center justify-center gap-1 text-gray-800 hover:text-gray-900 hover:font-bold transition">Resume <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a href="mailto:haylogalih@gmail.com" target="_blank" class="inline-flex w-[67px] items-center justify-center gap-1 mr-10 text-gray-800 dark:text-gray-100 hover:text-gray-900 dark:hover:text-gray-100 hover:font-bold transition">Email <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a href="https://www.linkedin.com/in/galihputra26/" target="_blank" class="inline-flex w-[94px] items-center justify-center gap-1 mr-10 text-gray-800 dark:text-gray-100 hover:text-gray-900 dark:hover:text-gray-100 hover:font-bold transition">LinkedIn <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a href="https://medium.com/@galihputra26" target="_blank" class="inline-flex w-[90px] items-center justify-center gap-1 mr-10 text-gray-800 dark:text-gray-100 hover:text-gray-900 dark:hover:text-gray-100 hover:font-bold transition">Medium <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a href="https://docs.google.com/document/d/1vhasNT-yY3u61SPTD0HinDPA9PdAYURqAzUzEzsmOyI/edit?usp=sharing" target="_blank" class="inline-flex w-[91px] items-center justify-center gap-1 text-gray-800 dark:text-gray-100 hover:text-gray-900 dark:hover:text-gray-100 hover:font-bold transition">Resume <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
           </div>
         </div>
       </div>
     </section>
     <!-- About me end here -->
 
+    <script src="/assets/js/theme.js"></script>
   </body>
 </html>

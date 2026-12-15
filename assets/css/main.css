@@ -1,4 +1,9 @@
 @import "tailwindcss";
+
+/* Dark mode is opt-in through a `.dark` class on <html>, set by the inline script in
+   each page's <head>. Scoping it this way keeps light mode byte-identical and lets the
+   toggle override the OS preference. */
+@custom-variant dark (&:where(.dark, .dark *));
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap');
 
 @layer base {
@@ -9,22 +14,22 @@
 
 /* Ghost Content Styles */
 .ghost-content {
-  @apply text-gray-800 leading-relaxed text-lg;
+  @apply text-gray-800 dark:text-gray-100 leading-relaxed text-lg;
 }
 
 /* Headings. No h1 rule on purpose: an article's own title is the page h1, and the
    case-study h1 is a one-off custom size set on the element itself. */
 .ghost-content h2 {
-  @apply text-2xl font-bold text-gray-800 mb-3;
+  @apply text-2xl font-bold text-gray-800 dark:text-gray-100 mb-3;
 }
 .ghost-content h3 {
-  @apply text-xl font-bold text-gray-800 mb-3;
+  @apply text-xl font-bold text-gray-800 dark:text-gray-100 mb-3;
 }
 .ghost-content h4 {
-  @apply text-lg font-bold text-gray-800 mb-3;
+  @apply text-lg font-bold text-gray-800 dark:text-gray-100 mb-3;
 }
 .ghost-content h5 {
-  @apply text-base font-bold text-gray-800 mb-3;
+  @apply text-base font-bold text-gray-800 dark:text-gray-100 mb-3;
 }
 .ghost-content h6 {
   @apply text-base font-bold text-gray-400 mb-3;
@@ -69,7 +74,7 @@
   @apply rounded-lg p-4 my-8 flex items-start; 
 }
 .ghost-content .kg-callout-card-gray {
-  @apply bg-gray-100 border border-gray-200;
+  @apply bg-gray-100 dark:bg-[#1c1c1e] border border-gray-200 dark:border-gray-800;
 }
 .ghost-content .kg-callout-card-blue {
   @apply bg-blue-100 border border-blue-200;
@@ -92,14 +97,14 @@
 
 /* Code Blocks */
 .ghost-content pre {
-  @apply bg-gray-800 rounded-lg p-4 overflow-x-auto my-8;
+  @apply bg-gray-800 dark:bg-gray-100 rounded-lg p-4 overflow-x-auto my-8;
 }
 .ghost-content pre code {
   @apply bg-transparent text-gray-100 p-0 block;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 .ghost-content code:not(pre code) {
-  @apply bg-gray-100 rounded px-2 py-1 text-base font-mono text-gray-800;
+  @apply bg-gray-100 dark:bg-[#1c1c1e] rounded px-2 py-1 text-base font-mono text-gray-800 dark:text-gray-100;
 }
 
 /* HTML Cards (for custom HTML blocks) */
@@ -114,7 +119,7 @@
 
 /* Horizontal Rules */
 .ghost-content hr {
-  @apply my-8 border-t border-gray-200;
+  @apply my-8 border-t border-gray-200 dark:border-gray-800;
 }
 
 /* Emojis */
@@ -144,10 +149,10 @@
   @apply border border-gray-300 rounded-full px-4 py-1.5 text-lg font-normal text-gray-400 cursor-pointer transition-colors duration-300;
 }
 .tab-btn:hover {
-  @apply text-gray-800;
+  @apply text-gray-800 dark:text-gray-100;
 }
 .tab-btn.is-active {
-  @apply border-gray-800 text-gray-800;
+  @apply border-gray-800 dark:border-gray-200 text-gray-800 dark:text-gray-100;
 }
 
 /* Project cards fade in when a tab is switched (triggered in assets/js/projects.js).

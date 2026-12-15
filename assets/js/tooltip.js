@@ -8,7 +8,7 @@
   tip.setAttribute("role", "tooltip");
   tip.className =
     "pointer-events-none fixed left-0 top-0 z-50 flex max-w-xs items-center gap-1.5 rounded-xl " +
-    "bg-gray-800 px-4 py-2 text-base font-medium text-white opacity-0 transition-opacity duration-150";
+    "bg-gray-800 dark:bg-gray-100 px-4 py-2 text-base font-medium text-white dark:text-gray-900 opacity-0 transition-opacity duration-150";
   tip.innerHTML =
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
     'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 shrink-0" aria-hidden="true">' +

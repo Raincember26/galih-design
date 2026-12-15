@@ -24,7 +24,7 @@ function renderPosts(posts) {
     postEl.className = "block group transition-all duration-300 hover:translate-x-2";
     postEl.innerHTML = `
       <article>
-        <h2 class="text-2xl font-semibold text-gray-800 mb-1 group-hover:text-gray-900">${post.title}</h2>
+        <h2 class="text-2xl font-semibold text-gray-800 dark:text-gray-100 mb-1 group-hover:text-gray-900">${post.title}</h2>
         <p class="text-lg text-gray-400 line-clamp-1 mb-4">${post.excerpt || "No excerpt"}</p>
       </article>
     `;
@@ -32,7 +32,7 @@ function renderPosts(posts) {
     // Divider line kecuali untuk post terakhir
     if (index < posts.length - 1) {
       const divider = document.createElement("div");
-      divider.className = "border-b border-gray-200";
+      divider.className = "border-b border-gray-200 dark:border-gray-800";
       container.appendChild(postEl);
       container.appendChild(divider);
     } else {

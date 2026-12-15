@@ -3,6 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Set the theme before first paint so it never flashes the wrong way.
+      (function () {
+        var saved = localStorage.getItem('theme');
+        var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
+      })();
+    </script>
     <title>The HONO — Galih, UX Designer</title>
     <meta name="description" content="HONO is a networking platform built for CSR professionals, nonprofits, and people working towards social impact." />
     <link rel="icon" href="../assets/images/favicon.png" type="image/x-icon">
@@ -11,22 +19,29 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBJTWRP17R"></script>
     <script src="../assets/js/ga.js"></script>
   </head>
-  <body class="pt-30 bg-gray-100">
+  <body class="pt-30 bg-gray-100 dark:bg-[#1c1c1e]">
 
     <!-- Header start here -->
-    <div class="fixed top-0 left-0 w-full z-50 bg-gradient-to-b from-gray-100 via-gray-100 to-transparent">
-        <header class="max-w-[660px] mx-auto px-4 py-10 flex justify-between items-center text-base text-gray-800">
+    <div class="fixed top-0 left-0 w-full z-50 bg-gradient-to-b from-gray-100 dark:from-[#1c1c1e] via-gray-100 dark:via-[#1c1c1e] to-transparent">
+        <header class="max-w-[660px] mx-auto px-4 py-10 flex justify-between items-center text-base text-gray-800 dark:text-gray-100">
 
           <!-- Logo -->
           <a href="/" class="block shrink-0" aria-label="Galih Putra, home">
             <img src="/assets/images/profile-picture/profile-dark.webp" alt="Galih Putra"
-                 width="60" height="60" class="w-[60px] h-[60px] object-cover">
+                 width="60" height="60" class="w-[60px] h-[60px] object-cover dark:hidden">
+            <img src="/assets/images/profile-picture/profile-light.webp" alt="Galih Putra"
+                 width="60" height="60" class="w-[60px] h-[60px] object-cover hidden dark:block">
           </a>
 
         <!-- Navigation -->
           <nav class="flex space-x-6">
-            <a href="../index.html" class="relative font-semibold text-gray-800">DESIGN <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-gray-800"></span></a>
-            <a href="../blog.html" class="font-semibold text-gray-400 hover:text-gray-800">THOUGHT</a>
+            <a href="../index.html" class="relative font-semibold text-gray-800 dark:text-gray-100">DESIGN <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-gray-800 dark:bg-gray-100"></span></a>
+            <a href="../blog.html" class="font-semibold text-gray-400 hover:text-gray-800 dark:hover:text-gray-100">THOUGHT</a>
+            <button type="button" id="theme-toggle" aria-label="Switch to dark theme"
+                    class="text-gray-400 hover:text-gray-800 dark:hover:text-gray-100 dark:text-gray-400 transition-colors duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 hidden dark:block" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+            </button>
             </nav>
         </header>
     </div>
@@ -53,16 +68,16 @@
               <span class="mr-2">•</span>
               <p class="mr-2">Social Media</p>
               <span class="mr-2">•</span>
-              <a href="https://thehono.com" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-gray-400 hover:text-gray-800 transition-colors duration-300"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"w-4 h-4" aria-hidden="true"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"></path><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"></path><path d="m9 15 6-6"></path></svg>thehono.com</a>
+              <a href="https://thehono.com" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-gray-400 hover:text-gray-800 dark:hover:text-gray-100 transition-colors duration-300"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"w-4 h-4" aria-hidden="true"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"></path><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"></path><path d="m9 15 6-6"></path></svg>thehono.com</a>
             </div>
-      <h1 class="text-5xl font-semibold text-gray-800">The HONO</h1>
+      <h1 class="text-5xl font-semibold text-gray-800 dark:text-gray-100">The HONO</h1>
       <p class="text-xl text-gray-400 mt-3">Connecting people behind social impact</p>
     </div>
     <!-- Title end here -->
 
     <!-- Short Starter -->
     <div class="max-w-[660px] mx-auto px-4 mb-8">
-      <p class="text-lg text-gray-800 leading-relaxed">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
         I led the 0-to-1 design of HONO, a networking platform for the social impact community. From research and product definition to launch, I shaped its core experiences across web and mobile, reaching 580+ early users within its first 70 days.
       </p>
     </div>
@@ -78,15 +93,15 @@
 
     <!-- Project Overview panel start here -->
     <div class="max-w-[660px] mx-auto px-4 mb-16">
-      <div class="bg-gray-200 rounded-3xl p-8 md:p-10">
+      <div class="bg-gray-200 dark:bg-gray-800 rounded-3xl p-8 md:p-10">
 
         <!-- Overview -->
         <div class="mb-8">
-          <h2 class="text-2xl font-bold text-gray-800 mb-4">
+          <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">
             Overview
           </h2>
 
-          <p class="text-lg font-normal text-gray-800 leading-relaxed">
+          <p class="text-lg font-normal text-gray-800 dark:text-gray-100 leading-relaxed">
             HONO is a networking platform built for CSR professionals, nonprofits, and people working towards social impact.
           </p>
         </div>
@@ -95,29 +110,29 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-5 mb-8">
 
           <div>
-            <p class="text-base font-normal text-gray-500 mb-1">Company</p>
-            <p class="text-lg font-normal text-gray-800">
+            <p class="text-base font-normal text-gray-500 dark:text-gray-400 mb-1">Company</p>
+            <p class="text-lg font-normal text-gray-800 dark:text-gray-100">
               The HONO
             </p>
           </div>
 
           <div>
-            <p class="text-base font-normal text-gray-500 mb-1">Role</p>
-            <p class="text-lg font-normal text-gray-800">
+            <p class="text-base font-normal text-gray-500 dark:text-gray-400 mb-1">Role</p>
+            <p class="text-lg font-normal text-gray-800 dark:text-gray-100">
               Senior Product Designer
             </p>
           </div>
 
           <div>
-            <p class="text-base font-normal text-gray-500 mb-1">Timeline</p>
-            <p class="text-lg font-normal text-gray-800">
+            <p class="text-base font-normal text-gray-500 dark:text-gray-400 mb-1">Timeline</p>
+            <p class="text-lg font-normal text-gray-800 dark:text-gray-100">
               Q1 – Q4 2025
             </p>
           </div>
 
           <div>
-            <p class="text-base font-normal text-gray-500 mb-1">Industry</p>
-            <p class="text-lg font-normal text-gray-800">
+            <p class="text-base font-normal text-gray-500 dark:text-gray-400 mb-1">Industry</p>
+            <p class="text-lg font-normal text-gray-800 dark:text-gray-100">
               Social Media
             </p>
           </div>
@@ -125,14 +140,14 @@
 
         <!-- Scope -->
         <div>
-          <h2 class="text-2xl font-bold text-gray-800 mb-4">
+          <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">
             Scope of Work
           </h2>
 
           <div class="flex flex-wrap gap-2">
-            <span class="bg-gray-300 text-gray-800 px-4 py-1.5 rounded-full text-base font-normal">Research</span>
-            <span class="bg-gray-300 text-gray-800 px-4 py-1.5 rounded-full text-base font-normal">Product Definition</span>
-            <span class="bg-gray-300 text-gray-800 px-4 py-1.5 rounded-full text-base font-normal">UX/UI</span>
+            <span class="bg-gray-300 dark:bg-gray-700 text-gray-800 dark:text-gray-100 px-4 py-1.5 rounded-full text-base font-normal">Research</span>
+            <span class="bg-gray-300 dark:bg-gray-700 text-gray-800 dark:text-gray-100 px-4 py-1.5 rounded-full text-base font-normal">Product Definition</span>
+            <span class="bg-gray-300 dark:bg-gray-700 text-gray-800 dark:text-gray-100 px-4 py-1.5 rounded-full text-base font-normal">UX/UI</span>
           </div>
         </div>
 
@@ -144,39 +159,39 @@
 
     <!-- Context -->
     <section class="max-w-[660px] mx-auto px-4 mb-16">
-      <h2 class="text-2xl font-bold text-gray-800 mb-4">Context</h2>
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">Context</h2>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         HONO started with its founder's idea to connect people and organizations working towards social impact through a dedicated professional network.
       </p>
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         Companies often struggle to find the right initiatives or communities to support through their CSR programs. Meanwhile, social organizations need better ways to raise funds, share their work, and keep supporters informed about their progress.
       </p>
-      <p class="text-lg text-gray-800 leading-relaxed">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
         While platforms like Kitabisa provide donation services, opportunities for networking, collaboration, and sharing ongoing impact remain scattered across different channels.
       </p>
     </section>
 
     <!-- Opportunity -->
     <section class="max-w-[660px] mx-auto px-4 mb-16">
-      <h2 class="text-2xl font-bold text-gray-800 mb-4">Opportunity</h2>
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">Opportunity</h2>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         Connections alone weren't enough to move social initiatives forward.
       </p>
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         Companies need relevant CSR programs to support, while social organizations need ways to fund, promote, and grow their initiatives. Yet networking, fundraising, and sharing progress often happen across separate platforms.
       </p>
-      <p class="text-lg text-gray-800 leading-relaxed">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
         This created an opportunity for HONO to bring these activities together, turning professional connections into opportunities for collaboration and meaningful impact.
       </p>
     </section>
 
     <!-- Approach -->
     <section class="max-w-[660px] mx-auto px-4 mb-8">
-      <h2 class="text-2xl font-bold text-gray-800 mb-4">Approach</h2>
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">Approach</h2>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         To understand how people and organizations manage their social impact activities, I explored their experiences through user interviews and competitor analysis.
       </p>
-      <p class="text-lg text-gray-800 leading-relaxed">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
         Interviews included perspectives from a Head of CSR at a bank in Jakarta and a Community Manager involved in social events. The discussions focused on how they discover initiatives, manage collaborations, allocate funds, and communicate their impact.
       </p>
     </section>
@@ -188,7 +203,7 @@
     <!-- Wide image break end -->
 
     <section class="max-w-[660px] mx-auto px-4 mb-8">
-      <p class="text-lg text-gray-800 leading-relaxed">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
         The interviews revealed several recurring challenges across the social impact ecosystem. People needed better ways to discover initiatives, collaborate with others, and communicate the progress of their work. Six key insights emerged from the conversations:
       </p>
     </section>
@@ -200,16 +215,16 @@
     <!-- Wide image break end -->
 
     <section class="max-w-[660px] mx-auto px-4 mb-8">
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         I reviewed existing platforms to understand how they support networking, fundraising, and content sharing, identifying opportunities for HONO to bring these experiences together.
       </p>
-      <ul class="space-y-3 text-lg text-gray-800 mb-8">
+      <ul class="space-y-3 text-lg text-gray-800 dark:text-gray-100 mb-8">
         <li>✦ <span class="font-semibold">LinkedIn</span> provides professional networking and content sharing, but lacks fundraising features and a focus on CSR communities.</li>
         <li>✦ <span class="font-semibold">Kitabisa</span> makes fundraising accessible, but offers limited networking and ongoing community engagement.</li>
         <li>✦ <span class="font-semibold">GoFundMe</span> focuses on campaign-based fundraising, with less emphasis on long-term collaboration.</li>
         <li>✦ <span class="font-semibold">Substack</span> supports storytelling through articles and newsletters, but lacks fundraising and community discovery features.</li>
       </ul>
-      <p class="text-lg text-gray-800 leading-relaxed">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
         Each platform serves a different need. This helped identify an opportunity for HONO to bring networking, fundraising, and storytelling into one platform.
       </p>
     </section>
@@ -222,11 +237,11 @@
 
     <!-- The MVP -->
     <section class="max-w-[660px] mx-auto px-4 mb-8">
-      <h2 class="text-2xl font-bold text-gray-800 mb-4">The MVP</h2>
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">The MVP</h2>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         Based on the research, I defined the MVP around five core experiences:
       </p>
-      <ul class="space-y-3 text-lg text-gray-800">
+      <ul class="space-y-3 text-lg text-gray-800 dark:text-gray-100">
         <li>✦ <span class="font-semibold">Discover</span>: Explore social initiatives, causes, and discussions.</li>
         <li>✦ <span class="font-semibold">Connect</span>: Build profiles and connect with people who share similar interests.</li>
         <li>✦ <span class="font-semibold">Share</span>: Publish stories, updates, and social impact activities.</li>
@@ -243,11 +258,11 @@
 
     <!-- Design -->
     <section class="max-w-[660px] mx-auto px-4 mb-8">
-      <h2 class="text-2xl font-bold text-gray-800 mb-4">Design</h2>
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">Design</h2>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         I translated the product direction into a platform where people and organizations can connect, share initiatives, and collaborate around social impact.
       </p>
-      <p class="text-lg text-gray-800 leading-relaxed">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
         The final design covered the core experience, from onboarding and content discovery to profiles, communities, initiatives, messaging, and account settings.
       </p>
     </section>
@@ -260,41 +275,41 @@
 
     <!-- Result & Launch -->
     <section class="max-w-[660px] mx-auto px-4 mb-16">
-      <h2 class="text-2xl font-bold text-gray-800 mb-4">Result &amp; Launch</h2>
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">Result &amp; Launch</h2>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         HONO launched on web first, followed by its mobile experience. Within the first 70 days, the platform recorded the following early results:
       </p>
-      <ul class="space-y-3 text-lg text-gray-800 mb-8">
+      <ul class="space-y-3 text-lg text-gray-800 dark:text-gray-100 mb-8">
         <li>✦ <span class="font-semibold">580+ Early Users</span> Acquired within the first 70 days, including users who pre-registered during development.</li>
         <li>✦ <span class="font-semibold">83% Onboarding Completion</span> Based on Google Analytics data, Users successfully completed the onboarding process and reached the main experience.</li>
         <li>✦ <span class="font-semibold">90% Task Success Rate</span> Designed across website, mobile web, and mobile, with the website launched first.</li>
         <li>✦ <span class="font-semibold">81/100 Usability Score</span> Users rated the application's overall usability through standardized testing.</li>
       </ul>
-      <p class="text-lg text-gray-800 leading-relaxed">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
         These early results gave the team an initial user base and data to support the next stage of product development.
       </p>
     </section>
 
     <!-- Product validation & next steps -->
     <section class="max-w-[660px] mx-auto px-4 mb-24">
-      <h2 class="text-2xl font-bold text-gray-800 mb-4">Product validation &amp; next steps</h2>
-      <p class="text-lg text-gray-800 leading-relaxed mb-8">
+      <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">Product validation &amp; next steps</h2>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
         After launch, I worked with the engineering and business development teams to evaluate the MVP and prepare for its next development phase.
       </p>
-      <ul class="space-y-3 text-lg text-gray-800 mb-8">
+      <ul class="space-y-3 text-lg text-gray-800 dark:text-gray-100 mb-8">
         <li>✦ <span class="font-semibold">Engineering Review</span> Discussed design feasibility and implementation with the engineering team, including feedback on the limited interactions of the reaction component.</li>
         <li>✦ <span class="font-semibold">Market Research</span> The business development team planned to assess the MVP through market research and user acquisition metrics.</li>
         <li>✦ <span class="font-semibold">User Feedback</span> Gather feedback from early users to better understand their experience and identify areas for improvement.</li>
       </ul>
-      <p class="text-lg text-gray-800 leading-relaxed">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
         These activities provided direction for evaluating the MVP and planning the next phase of HONO's development.
       </p>
     </section>
 
     <!-- Back to home start here -->
     <section class="max-w-[660px] mx-auto px-4 mb-24">
-      <div class="border-t border-gray-200 pt-4">
-        <a href="/" class="inline-flex items-center gap-1 text-lg text-gray-400 hover:text-gray-800"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg> Back to home</a>
+      <div class="border-t border-gray-200 dark:border-gray-800 pt-4">
+        <a href="/" class="inline-flex items-center gap-1 text-lg text-gray-400 hover:text-gray-800 dark:hover:text-gray-100"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg> Back to home</a>
       </div>
     </section>
     <!-- Back to home end here -->
@@ -307,7 +322,7 @@
         <h2 class="text-lg font-bold text-gray-400 mb-6 tracking-wide">ABOUT ME</h2>
 
         <!-- Content -->
-        <div class="space-y-6 text-gray-800 text-lg">
+        <div class="space-y-6 text-gray-800 dark:text-gray-100 text-lg">
           <p class="leading-relaxed">
             I’m the kind of person who has a lot of interests.
           </p>
@@ -320,15 +335,16 @@
 
           <!-- Social Links -->
           <div class="pt-4">
-            <a href="mailto:haylogalih@gmail.com" target="_blank" class="inline-flex w-[67px] items-center justify-center gap-1 mr-10 text-gray-800 hover:text-gray-900 hover:font-bold transition">Email <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
-            <a href="https://www.linkedin.com/in/galihputra26/" target="_blank" class="inline-flex w-[94px] items-center justify-center gap-1 mr-10 text-gray-800 hover:text-gray-900 hover:font-bold transition">LinkedIn <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
-            <a href="https://medium.com/@galihputra26" target="_blank" class="inline-flex w-[90px] items-center justify-center gap-1 mr-10 text-gray-800 hover:text-gray-900 hover:font-bold transition">Medium <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
-            <a href="https://docs.google.com/document/d/1vhasNT-yY3u61SPTD0HinDPA9PdAYURqAzUzEzsmOyI/edit?usp=sharing" target="_blank" class="inline-flex w-[91px] items-center justify-center gap-1 text-gray-800 hover:text-gray-900 hover:font-bold transition">Resume <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a href="mailto:haylogalih@gmail.com" target="_blank" class="inline-flex w-[67px] items-center justify-center gap-1 mr-10 text-gray-800 dark:text-gray-100 hover:text-gray-900 dark:hover:text-gray-100 hover:font-bold transition">Email <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a href="https://www.linkedin.com/in/galihputra26/" target="_blank" class="inline-flex w-[94px] items-center justify-center gap-1 mr-10 text-gray-800 dark:text-gray-100 hover:text-gray-900 dark:hover:text-gray-100 hover:font-bold transition">LinkedIn <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a href="https://medium.com/@galihputra26" target="_blank" class="inline-flex w-[90px] items-center justify-center gap-1 mr-10 text-gray-800 dark:text-gray-100 hover:text-gray-900 dark:hover:text-gray-100 hover:font-bold transition">Medium <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a href="https://docs.google.com/document/d/1vhasNT-yY3u61SPTD0HinDPA9PdAYURqAzUzEzsmOyI/edit?usp=sharing" target="_blank" class="inline-flex w-[91px] items-center justify-center gap-1 text-gray-800 dark:text-gray-100 hover:text-gray-900 dark:hover:text-gray-100 hover:font-bold transition">Resume <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
           </div>
         </div>
       </div>
     </section>
     <!-- About me end here -->
 
+    <script src="/assets/js/theme.js"></script>
   </body>
 </html>
