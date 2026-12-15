@@ -363,8 +363,8 @@
   .h-80 {
     height: calc(var(--spacing) * 80);
   }
-  .h-\[132px\] {
-    height: 132px;
+  .h-\[52px\] {
+    height: 52px;
   }
   .w-1 {
     width: calc(var(--spacing) * 1);
@@ -374,6 +374,9 @@
   }
   .w-5 {
     width: calc(var(--spacing) * 5);
+  }
+  .w-\[52px\] {
+    width: 52px;
   }
   .w-\[67px\] {
     width: 67px;
@@ -386,9 +389,6 @@
   }
   .w-\[94px\] {
     width: 94px;
-  }
-  .w-\[132px\] {
-    width: 132px;
   }
   .w-full {
     width: 100%;
