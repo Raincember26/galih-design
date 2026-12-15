@@ -1032,7 +1032,8 @@ html.dark {
   }
 }
 .ghost-content h2 {
-  margin-bottom: calc(var(--spacing) * 3);
+  margin-top: calc(var(--spacing) * 8);
+  margin-bottom: calc(var(--spacing) * 4);
   font-size: var(--text-2xl);
   line-height: var(--tw-leading, var(--text-2xl--line-height));
   --tw-font-weight: var(--font-weight-bold);
@@ -1043,7 +1044,8 @@ html.dark {
   }
 }
 .ghost-content h3 {
-  margin-bottom: calc(var(--spacing) * 3);
+  margin-top: calc(var(--spacing) * 8);
+  margin-bottom: calc(var(--spacing) * 4);
   font-size: var(--text-xl);
   line-height: var(--tw-leading, var(--text-xl--line-height));
   --tw-font-weight: var(--font-weight-bold);
@@ -1054,7 +1056,8 @@ html.dark {
   }
 }
 .ghost-content h4 {
-  margin-bottom: calc(var(--spacing) * 3);
+  margin-top: calc(var(--spacing) * 8);
+  margin-bottom: calc(var(--spacing) * 4);
   font-size: var(--text-lg);
   line-height: var(--tw-leading, var(--text-lg--line-height));
   --tw-font-weight: var(--font-weight-bold);
@@ -1065,7 +1068,8 @@ html.dark {
   }
 }
 .ghost-content h5 {
-  margin-bottom: calc(var(--spacing) * 3);
+  margin-top: calc(var(--spacing) * 8);
+  margin-bottom: calc(var(--spacing) * 4);
   font-size: var(--text-base);
   line-height: var(--tw-leading, var(--text-base--line-height));
   --tw-font-weight: var(--font-weight-bold);
@@ -1076,7 +1080,8 @@ html.dark {
   }
 }
 .ghost-content h6 {
-  margin-bottom: calc(var(--spacing) * 3);
+  margin-top: calc(var(--spacing) * 8);
+  margin-bottom: calc(var(--spacing) * 4);
   font-size: var(--text-base);
   line-height: var(--tw-leading, var(--text-base--line-height));
   --tw-font-weight: var(--font-weight-bold);
