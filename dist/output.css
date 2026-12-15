@@ -360,11 +360,11 @@
   .h-5 {
     height: calc(var(--spacing) * 5);
   }
-  .h-12 {
-    height: calc(var(--spacing) * 12);
-  }
   .h-80 {
     height: calc(var(--spacing) * 80);
+  }
+  .h-\[132px\] {
+    height: 132px;
   }
   .w-1 {
     width: calc(var(--spacing) * 1);
@@ -374,9 +374,6 @@
   }
   .w-5 {
     width: calc(var(--spacing) * 5);
-  }
-  .w-12 {
-    width: calc(var(--spacing) * 12);
   }
   .w-\[67px\] {
     width: 67px;
@@ -389,6 +386,9 @@
   }
   .w-\[94px\] {
     width: 94px;
+  }
+  .w-\[132px\] {
+    width: 132px;
   }
   .w-full {
     width: 100%;
