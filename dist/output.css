@@ -58,6 +58,7 @@
     --radius-lg: 0.5rem;
     --radius-xl: 0.75rem;
     --radius-3xl: 1.5rem;
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
     --blur-md: 12px;
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
@@ -769,6 +770,10 @@
     --tw-duration: 300ms;
     transition-duration: 300ms;
   }
+  .ease-out {
+    --tw-ease: var(--ease-out);
+    transition-timing-function: var(--ease-out);
+  }
   .group-hover\:text-gray-500 {
     &:is(:where(.group):hover *) {
       @media (hover: hover) {
@@ -1009,6 +1014,21 @@
           color: var(--color-gray-100);
         }
       }
+    }
+  }
+  .\[\.is-scrolled_\&\]\:h-\[40px\] {
+    .is-scrolled & {
+      height: 40px;
+    }
+  }
+  .\[\.is-scrolled_\&\]\:w-\[40px\] {
+    .is-scrolled & {
+      width: 40px;
+    }
+  }
+  .\[\.is-scrolled_\&\]\:py-6 {
+    .is-scrolled & {
+      padding-block: calc(var(--spacing) * 6);
     }
   }
 }
@@ -1450,6 +1470,10 @@ html.dark {
   syntax: "*";
   inherits: false;
 }
+@property --tw-ease {
+  syntax: "*";
+  inherits: false;
+}
 @property --tw-shadow {
   syntax: "*";
   inherits: false;
@@ -1551,6 +1575,7 @@ html.dark {
       --tw-backdrop-saturate: initial;
       --tw-backdrop-sepia: initial;
       --tw-duration: initial;
+      --tw-ease: initial;
       --tw-shadow: 0 0 #0000;
       --tw-shadow-color: initial;
       --tw-shadow-alpha: 100%;

@@ -22,15 +22,15 @@
   <body class="pt-30 bg-gray-100 dark:bg-[#1c1c1e]">
   
     <!-- Header start here -->
-    <div class="fixed top-0 left-0 w-full z-50 bg-gradient-to-b from-gray-100 dark:from-[#1c1c1e] via-gray-100 dark:via-[#1c1c1e] to-transparent">
-        <header class="max-w-[660px] mx-auto px-4 py-10 flex justify-between items-center text-base text-gray-800 dark:text-gray-100">
+    <div id="site-header" class="fixed top-0 left-0 w-full z-50 bg-gradient-to-b from-gray-100 dark:from-[#1c1c1e] via-gray-100 dark:via-[#1c1c1e] to-transparent">
+        <header class="max-w-[660px] mx-auto px-4 py-10 flex justify-between items-center text-base text-gray-800 dark:text-gray-100 transition-all duration-300 ease-out [.is-scrolled_&]:py-6">
         
           <!-- Logo -->
           <a href="/" class="block shrink-0" aria-label="Galih Putra, home">
             <img src="/assets/images/profile-picture/profile-dark.webp" alt="Galih Putra"
-                 width="60" height="60" class="w-[60px] h-[60px] object-cover dark:hidden">
+                 width="60" height="60" class="w-[60px] h-[60px] object-cover dark:hidden transition-all duration-300 ease-out [.is-scrolled_&]:w-[40px] [.is-scrolled_&]:h-[40px]">
             <img src="/assets/images/profile-picture/profile-light.webp" alt="Galih Putra"
-                 width="60" height="60" class="w-[60px] h-[60px] object-cover hidden dark:block">
+                 width="60" height="60" class="w-[60px] h-[60px] object-cover hidden dark:block transition-all duration-300 ease-out [.is-scrolled_&]:w-[40px] [.is-scrolled_&]:h-[40px]">
           </a>
 
         <!-- Navigation -->
@@ -255,5 +255,6 @@
     <script src="assets/js/projects.js"></script>
     <script src="assets/js/tooltip.js"></script>
     <script src="/assets/js/theme.js"></script>
+    <script src="/assets/js/scroll.js"></script>
 </body>
 </html>
