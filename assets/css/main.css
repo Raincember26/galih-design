@@ -4,6 +4,11 @@
    each page's <head>. Scoping it this way keeps light mode byte-identical and lets the
    toggle override the OS preference. */
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* Lets the browser draw scrollbars and form controls dark too. */
+html.dark {
+  color-scheme: dark;
+}
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap');
 
 @layer base {
