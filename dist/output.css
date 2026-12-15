@@ -775,6 +775,13 @@
       }
     }
   }
+  .group-hover\/theme\:fill-current {
+    &:is(:where(.group\/theme):hover *) {
+      @media (hover: hover) {
+        fill: currentcolor;
+      }
+    }
+  }
   .hover\:translate-x-2 {
     &:hover {
       @media (hover: hover) {
