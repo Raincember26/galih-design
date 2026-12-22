@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Set the theme before first paint so it never flashes the wrong way.
+      (function () {
+        var saved = localStorage.getItem('theme');
+        var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
+      })();
+    </script>
+    <title>Telkomsel B2B Platform — Galih, UX Designer</title>
+    <meta name="description" content="Unified Telkomsel's WEB2SMS and B2B2C services into one platform, simplifying package applications and streamlining daily operations." />
+    <link rel="icon" href="../assets/images/favicon.png" type="image/x-icon">
+    <link href="../dist/output.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBJTWRP17R"></script>
+    <script src="../assets/js/ga.js"></script>
+  </head>
+  <body class="pt-30 bg-gray-100 dark:bg-[#1c1c1e]">
+
+    <!-- Header start here -->
+    <div id="site-header" class="fixed top-0 left-0 w-full z-50 bg-gradient-to-b from-gray-100 dark:from-[#1c1c1e] via-gray-100 dark:via-[#1c1c1e] to-transparent">
+        <header class="max-w-[660px] mx-auto px-4 py-10 flex justify-between items-center text-base text-gray-800 dark:text-gray-100 transition-all duration-300 ease-out [.is-scrolled_&]:py-6">
+
+          <!-- Logo -->
+          <a href="/" class="block shrink-0" aria-label="Galih Putra, home">
+            <img src="/assets/images/profile-picture/profile-dark.webp" alt="Galih Putra"
+                 width="60" height="60" class="w-[60px] h-[60px] object-cover dark:hidden transition-all duration-300 ease-out [.is-scrolled_&]:w-[40px] [.is-scrolled_&]:h-[40px]">
+            <img src="/assets/images/profile-picture/profile-light.webp" alt="Galih Putra"
+                 width="60" height="60" class="w-[60px] h-[60px] object-cover hidden dark:block transition-all duration-300 ease-out [.is-scrolled_&]:w-[40px] [.is-scrolled_&]:h-[40px]">
+          </a>
+
+        <!-- Navigation -->
+          <nav class="flex space-x-6">
+            <a href="../index.html" class="relative font-semibold text-gray-800 dark:text-gray-100">DESIGN <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-gray-800 dark:bg-gray-100"></span></a>
+            <a href="../blog.html" class="font-semibold text-gray-400 hover:text-gray-800 dark:hover:text-gray-100">THOUGHT</a>
+            <div class="relative group flex items-center">
+              <button type="button" id="theme-toggle" aria-label="Switch to dark theme"
+                      class="group/theme cursor-pointer text-gray-400 hover:text-gray-800 dark:hover:text-gray-100 dark:text-gray-400 transition-colors duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 dark:hidden group-hover/theme:fill-current" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 hidden dark:block group-hover/theme:fill-current" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+              </button>
+
+              <span aria-hidden="true"
+                    class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 whitespace-nowrap rounded-lg bg-gray-800 dark:bg-gray-100 px-3 py-1.5 text-sm font-medium text-white dark:text-gray-900 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                <span class="dark:hidden">Let it be dark</span>
+                <span class="hidden dark:inline">Let it be light</span>
+                <span class="absolute top-full left-1/2 -translate-x-1/2 -mt-1 h-2 w-2 rotate-45 bg-gray-800 dark:bg-gray-100"></span>
+              </span>
+            </div>
+
+            </nav>
+        </header>
+    </div>
+    <!-- Header end here -->
+
+    <!--
+      Project detail page, same pattern as work/norsesight.html
+
+      Content is transcribed from the Telkomsel B2B Platform portfolio note in the vault,
+      including its section labels.
+
+      IMAGES: every image below is a dummy, reusing the project cover. Each is marked with
+      a comment naming the shot the note asks for, so they can be exported and swapped one
+      by one. Replace the src, keep the classes, then delete the comment.
+    -->
+
+    <main>
+    <!-- Title start here (first, so the page reads title, image, then facts) -->
+    <div class="max-w-[660px] mx-auto px-4 mt-12 mb-10">
+      <div class="flex items-center text-lg text-gray-400 mb-4">
+              <p class="mr-2">Product Design</p>
+              <span class="mr-2">•</span>
+              <p class="mr-2">Telecommunication</p>
+            </div>
+      <h1 class="text-5xl font-semibold text-gray-800 dark:text-gray-100">Telkomsel B2B Platform</h1>
+      <p class="text-xl text-gray-400 mt-3">A Better way to manage B2B services</p>
+    </div>
+    <!-- Title end here -->
+
+    <!-- Short Starter -->
+    <div class="max-w-[660px] mx-auto px-4 mb-8">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
+        Unified Telkomsel’s WEB2SMS and B2B2C services into one platform, simplifying package applications and streamlining daily operations.
+      </p>
+    </div>
+    <!-- Short Starter end here -->
+
+    <!-- Hero start here (wider than the text column on purpose) -->
+    <!-- IMAGE: "Image cover" -->
+    <div class="max-w-[1200px] mx-auto px-4 mb-16">
+      <img src="../assets/images/telkomsel-b2b/cover-telkomsel-b2b.webp" alt="Telkomsel B2B dashboard UI with data usage stats and donut chart" class="rounded-3xl w-full aspect-[4/3] md:aspect-[16/9] object-cover"/>
+    </div>
+    <!-- Hero end here -->
+
+
+    <!-- Project Overview panel start here -->
+    <div class="max-w-[660px] mx-auto px-4 mb-16">
+      <div class="bg-gray-200 dark:bg-gray-800 rounded-3xl p-8 md:p-10">
+
+        <!-- Overview -->
+        <div class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">
+            Overview
+          </h2>
+
+          <p class="text-lg font-normal text-gray-800 dark:text-gray-100 leading-relaxed mb-6">
+            Telkomsel is a leading cellular telecommunication operator in Indonesia, currently holding the largest market share in the country. Among its products are B2B platforms that are commonly used by Telkomsel's business partners, including WEB2SMS and B2B2C.
+          </p>
+
+          <p class="text-lg font-normal text-gray-800 dark:text-gray-100 leading-relaxed">
+            For this project, I am collaborating with Yahya Ayyash as a UX Designer, Aftri Wini as a UX Writer, Umar Buchory &amp; Priscilla Venessa as Senior UX Designers who will manage us as IC.
+          </p>
+        </div>
+
+        <!-- Project Details -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-5 mb-8">
+
+          <div>
+            <p class="text-base font-normal text-gray-500 dark:text-gray-400 mb-1">Company</p>
+            <p class="text-lg font-normal text-gray-800 dark:text-gray-100">
+              Telkomsel
+            </p>
+          </div>
+
+          <div>
+            <p class="text-base font-normal text-gray-500 dark:text-gray-400 mb-1">Role</p>
+            <p class="text-lg font-normal text-gray-800 dark:text-gray-100">
+              UX Designer
+            </p>
+          </div>
+
+          <div>
+            <p class="text-base font-normal text-gray-500 dark:text-gray-400 mb-1">Industry</p>
+            <p class="text-lg font-normal text-gray-800 dark:text-gray-100">
+              Telecommunication
+            </p>
+          </div>
+
+          <div>
+            <p class="text-base font-normal text-gray-500 dark:text-gray-400 mb-1">Scope</p>
+            <p class="text-lg font-normal text-gray-800 dark:text-gray-100">
+              Research, Usability Testing, UX/UI
+            </p>
+          </div>
+        </div>
+
+        <!-- Scope -->
+        <div>
+          <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">
+            Scope of Work
+          </h2>
+
+          <div class="flex flex-wrap gap-2">
+            <span class="bg-gray-300 dark:bg-gray-700 text-gray-800 dark:text-gray-100 px-4 py-1.5 rounded-full text-base font-normal">Research</span>
+            <span class="bg-gray-300 dark:bg-gray-700 text-gray-800 dark:text-gray-100 px-4 py-1.5 rounded-full text-base font-normal">Usability Testing</span>
+            <span class="bg-gray-300 dark:bg-gray-700 text-gray-800 dark:text-gray-100 px-4 py-1.5 rounded-full text-base font-normal">UX/UI</span>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+    <!-- Overview panel end -->
+
+
+    <!-- Context -->
+    <section class="max-w-[660px] mx-auto px-4 mb-16">
+      <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">Context</h2>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
+        The common problem faced by Telkomsel employees who are responsible for applying for these two B2B packages is the need to open two different websites. However, these two B2B packages are often ordered together in a single package by Telkomsel partners. Therefore, these employees often request that these two websites be merged into one for easier application of the packages ordered by Telkomsel partners.
+      </p>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
+        So this project goals is to unify several Telkomsel B2B services into a single platform, reducing redundancy in multiple features and making it easier for users as they only need to use one platform.
+      </p>
+    </section>
+
+    <!-- The Summary -->
+    <section class="max-w-[660px] mx-auto px-4 mb-16">
+      <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">The Summary</h2>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
+        Create a single application dashboard that seamlessly integrates multiple dashboards while ensuring a smooth user experience.
+      </p>
+    </section>
+
+    <!-- The Research -->
+    <section class="max-w-[660px] mx-auto px-4 mb-8">
+      <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">The Research</h2>
+      <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100 mb-4">Conducted heuristic evaluation, examining details of the existing application</h3>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
+        The first thing we did was conduct a Heuristic Evaluation of the existing dashboard. Based on our assumptions, we identified and drew conclusions on the issues with the existing dashboard.
+      </p>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
+        You can explore my heuristic deck on <a href="https://www.figma.com/file/bWTNDq8wSVkquwW3DAvaMk/B2B-Platform-Research?type=whiteboard&amp;node-id=0-1" target="_blank" rel="noopener" class="text-blue-500 hover:text-blue-800 hover:underline">Figma</a>.
+      </p>
+    </section>
+
+    <section class="max-w-[660px] mx-auto px-4 mb-8">
+      <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100 mb-4">Create a sitemap breakdown to identify which menus can be merged</h3>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
+        We are breaking down the sitemap of both platforms for the purpose of analysis, identifying the features or pages that can be merged to reduce redundancy in the new platform being created.
+      </p>
+    </section>
+
+    <!-- IMAGE: "Research sitemap image" -->
+    <div class="max-w-[1200px] mx-auto px-4 mb-8">
+      <img src="../assets/images/telkomsel-b2b/cover-telkomsel-b2b.webp" alt="Sitemap breakdown of the WEB2SMS and B2B2C platforms" class="rounded-3xl w-full"/>
+    </div>
+    <!-- Wide image break end -->
+
+    <section class="max-w-[660px] mx-auto px-4 mb-8">
+      <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100 mb-4">Conduct usability testing in order to identify any difficulties that users may face while using the platform on a daily basis</h3>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
+        After reviewing the existing dashboard and gathering some assumptions about the problems found in it, the next phase we took to obtain more detailed information was to conduct a Usability Test with users who frequently use the platform.
+      </p>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
+        We divided the Usability Testing session into several scenarios:
+      </p>
+      <ul class="space-y-3 text-lg text-gray-800 dark:text-gray-100 mb-8">
+        <li>✦ <span class="font-semibold">Scenario 01</span> “You want to create a new group called Testing.”</li>
+        <li>✦ <span class="font-semibold">Scenario 02</span> “You want to add a new member named John Doe and add John to the Testing group.”</li>
+        <li>✦ <span class="font-semibold">Scenario 03</span> “You want to check whether John Doe has already been assigned to the Testing group or not.”</li>
+      </ul>
+      <p class="text-lg text-gray-400 dark:text-gray-400 leading-relaxed mb-8">
+        There are about 13 more scenarios that I can't show, related to confidentiality.
+      </p>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
+        Here are the results of the interview with the 3 users, starting with User 1 (the user with the highest frequency of usage), User 2 (a user with moderate frequency of use or on-demand usage), and User 3 (a new user who has never used the platform before).
+      </p>
+    </section>
+
+    <!-- IMAGE: "Usability testing image" -->
+    <div class="max-w-[1200px] mx-auto px-4 mb-8">
+      <img src="../assets/images/telkomsel-b2b/cover-telkomsel-b2b.webp" alt="Usability testing results from three Telkomsel users" class="rounded-3xl w-full"/>
+    </div>
+    <!-- Wide image break end -->
+
+    <section class="max-w-[660px] mx-auto px-4 mb-8">
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
+        Here are the conclusion of this usability testing,
+      </p>
+      <ul class="space-y-3 text-lg text-gray-800 dark:text-gray-100 mb-8">
+        <li>✦ <span class="font-semibold">High &amp; Moderate Users</span> The usability testing results revealed that experienced users of both platforms did not face significant usability challenges. However, the predominant feedback was a recurring complaint about why the platforms were not consolidated into a single system, allowing users to log in just once.</li>
+        <li>✦ <span class="font-semibold">New User</span> Users who had limited exposure or were entirely new to both platforms admitted to encountering significant difficulties and confusion during their interactions.</li>
+      </ul>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
+        “So, what needs to be improved in our current platform?”
+      </p>
+      <ul class="space-y-3 text-lg text-gray-800 dark:text-gray-100">
+        <li>✦ <span class="font-semibold">User Journey</span> Current User Journey still has room for improvement, we can make it seamless and effortless user journey.</li>
+        <li>✦ <span class="font-semibold">Information Architecture</span> Information shared on the website can be more comprehensive and simple.</li>
+      </ul>
+    </section>
+
+    <!-- The Idea -->
+    <section class="max-w-[660px] mx-auto px-4 mb-8">
+      <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">The Idea</h2>
+      <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100 mb-4">Combining and drawing conclusions from all the research results that have been conducted</h3>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
+        After conducting all the research above, we analyzed and organized all the conclusions into a proposed sitemap, new user-flow, and new feature. Here are our analysis results:
+      </p>
+      <h4 class="text-lg font-bold text-gray-800 dark:text-gray-100 mb-4">New proposed sitemap</h4>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
+        The following is a sitemap that has been merged from the two platforms.
+      </p>
+    </section>
+
+    <!-- IMAGE: "Proposed sitemap image" -->
+    <div class="max-w-[1200px] mx-auto px-4 mb-8">
+      <img src="../assets/images/telkomsel-b2b/cover-telkomsel-b2b.webp" alt="Proposed merged sitemap for the new Telkomsel B2B platform" class="rounded-3xl w-full"/>
+    </div>
+    <!-- Wide image break end -->
+
+    <section class="max-w-[660px] mx-auto px-4 mb-8">
+      <h4 class="text-lg font-bold text-gray-800 dark:text-gray-100 mb-4">New proposed user-flow</h4>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
+        Main User Flow for add member, purchasing packages to member and sending SMS.
+      </p>
+      <ul class="space-y-3 text-lg text-gray-800 dark:text-gray-100 mb-8">
+        <li>✦ Add New Member</li>
+        <li>✦ Send Gift to Member</li>
+        <li>✦ Create SMS</li>
+      </ul>
+      <p class="text-lg text-gray-400 dark:text-gray-400 leading-relaxed">
+        There are about 26 more flows that I can't show, related to confidentiality.
+      </p>
+    </section>
+
+    <!-- IMAGE: "User flow image" -->
+    <div class="max-w-[1200px] mx-auto px-4 mb-16">
+      <img src="../assets/images/telkomsel-b2b/cover-telkomsel-b2b.webp" alt="New user flow for adding members, sending gifts and creating SMS" class="rounded-3xl w-full"/>
+    </div>
+    <!-- Wide image break end -->
+
+    <!-- The Design -->
+    <section class="max-w-[660px] mx-auto px-4 mb-8">
+      <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">The Design</h2>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
+        Here are our design proposal for the Telkomsel B2B Platform v2.0.
+      </p>
+    </section>
+
+    <section class="max-w-[660px] mx-auto px-4 mb-8">
+      <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100 mb-4">Dashboard</h3>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
+        Here users can see the packages they have from B2B2C and WEB2SMS packages, how much quota they have, and users can also download statistics on the usage of the packages they are using.
+      </p>
+      <ul class="space-y-3 text-lg text-gray-800 dark:text-gray-100">
+        <li>✦ <span class="font-semibold">B2B2C &amp; WEB2SMS Package:</span> Section which shows the user type of package owned, package status, and usage statistics, quota that has been used and remaining quota available.</li>
+        <li>✦ <span class="font-semibold">Company Profile:</span> Profile of the company using, company name, company address, and billing date.</li>
+      </ul>
+    </section>
+
+    <!-- IMAGE: "Dashboard presentation image" -->
+    <div class="max-w-[1200px] mx-auto px-4 mb-8">
+      <img src="../assets/images/telkomsel-b2b/cover-telkomsel-b2b.webp" alt="Dashboard showing package quota, usage statistics and company profile" class="rounded-3xl w-full"/>
+    </div>
+    <!-- Wide image break end -->
+
+    <section class="max-w-[660px] mx-auto px-4 mb-8">
+      <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100 mb-4">Group &amp; Member Management</h3>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
+        Here users can manage groups and members, from creating new groups, adding new members, and adding members to existing groups.
+      </p>
+      <ul class="space-y-3 text-lg text-gray-800 dark:text-gray-100">
+        <li>✦ <span class="font-semibold">Group Management:</span> Section which shows the user list of existing groups, and in the details there is a list of members who are members of that group, users can also create and delete groups.</li>
+        <li>✦ <span class="font-semibold">Member Management:</span> Adding new members, entering members into groups, in the details there is a member profile.</li>
+      </ul>
+    </section>
+
+    <!-- IMAGE: "Group and member presentation image" -->
+    <div class="max-w-[1200px] mx-auto px-4 mb-8">
+      <img src="../assets/images/telkomsel-b2b/cover-telkomsel-b2b.webp" alt="Group and member management screens with member profiles" class="rounded-3xl w-full"/>
+    </div>
+    <!-- Wide image break end -->
+
+    <section class="max-w-[660px] mx-auto px-4 mb-8">
+      <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100 mb-4">SMS Management</h3>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
+        Here users can send new SMS to specific groups or to specific members, and there is also a template feature equipped with parameters, and you can also receive reply messages from certain members, as well as message sending history.
+      </p>
+      <ul class="space-y-3 text-lg text-gray-800 dark:text-gray-100">
+        <li>✦ <span class="font-semibold">SMS Management:</span> Section which shows the user list of message delivery history, and there are also other features including SMS Templates, Parameters, Inbox, and also creating new messages.</li>
+        <li>✦ <span class="font-semibold">Template SMS:</span> Creating an SMS template equipped with a feature for creating parameters with values that can be customized by the user.</li>
+        <li>✦ <span class="font-semibold">Parameter SMS:</span> This SMS parameter is used to create a template value so that the displayed message can be connected to company databases such as KTP numbers, customer names, and any other.</li>
+      </ul>
+    </section>
+
+    <!-- IMAGE: "SMS management presentation image" -->
+    <div class="max-w-[1200px] mx-auto px-4 mb-8">
+      <img src="../assets/images/telkomsel-b2b/cover-telkomsel-b2b.webp" alt="SMS management screens with templates, parameters and inbox" class="rounded-3xl w-full"/>
+    </div>
+    <!-- Wide image break end -->
+
+    <section class="max-w-[660px] mx-auto px-4 mb-8">
+      <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100 mb-4">Negative Page</h3>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
+        This page is useful in negative circumstances, such as the page not found, the platform is under maintenance, and for other pages that require special access.
+      </p>
+    </section>
+
+    <!-- IMAGE: "Negative page presentation image" -->
+    <div class="max-w-[1200px] mx-auto px-4 mb-16">
+      <img src="../assets/images/telkomsel-b2b/cover-telkomsel-b2b.webp" alt="Negative state screens: page not found and under maintenance" class="rounded-3xl w-full"/>
+    </div>
+    <!-- Wide image break end -->
+
+    <!-- Result & Launch -->
+    <section class="max-w-[660px] mx-auto px-4 mb-16">
+      <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">Result &amp; Launch</h2>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
+        Design review and stakeholder satisfaction, but without obtaining usability results from real users.
+      </p>
+      <ul class="space-y-3 text-lg text-gray-800 dark:text-gray-100">
+        <li>✦ <span class="font-semibold">Design Review</span> We concluded this project by conducting a design review solely with stakeholders, without conducting further testing with users. This was primarily due to the limited time constraints we faced, which left us with very little room to maneuver.</li>
+        <li>✦ <span class="font-semibold">Post design usability testing</span> Given more time, we would have been able to measure the success rate of the initial usability testing scenarios and determine if the design improvements were effective or even resulted in any setbacks.</li>
+      </ul>
+    </section>
+
+    <!-- Lesson Learned -->
+    <section class="max-w-[660px] mx-auto px-4 mb-24">
+      <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">Lesson Learned</h2>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
+        I learned many lessons and decisions while working on this project including,
+      </p>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-4">
+        <span class="font-semibold">Usability testing does not always yield the desired results.</span> While usability testing is an essential part of the design process, it's important to acknowledge that the outcomes may not always meet our expectations. Despite investing time and effort into conducting thorough usability tests, the results obtained may not align perfectly with our anticipated outcomes.
+      </p>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed mb-8">
+        There are several factors that can contribute to the discrepancy between expected and actual results. For instance, the target audience's preferences and behaviors might differ from what we initially assumed. Additionally, the testing environment may not accurately replicate real-life scenarios, leading to skewed results. Technical issues or limitations, such as device compatibility or software glitches, can also impact the effectiveness of usability testing.
+      </p>
+      <p class="text-lg text-gray-800 dark:text-gray-100 leading-relaxed">
+        <span class="font-semibold">There is no more time available to conduct usability testing again with the new design.</span> Regrettably, due to the pressing time constraints, it is not feasible to allocate additional time for conducting usability testing with the newly implemented design. Usability testing plays a vital role in evaluating the effectiveness and user-friendliness of a design. By involving users in the testing process, valuable insights can be gained regarding their interactions, preferences, and overall satisfaction. However, in certain circumstances, such as this project, where time is limited and deadlines are tight, it becomes challenging to allocate sufficient resources for extensive usability testing.
+      </p>
+    </section>
+
+    <!-- Back to home start here -->
+    <section class="max-w-[660px] mx-auto px-4 mb-24">
+      <div class="border-t border-gray-200 dark:border-gray-800 pt-4">
+        <a href="/" class="inline-flex items-center gap-1 text-lg text-gray-400 hover:text-gray-800 dark:hover:text-gray-100"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg> Back to home</a>
+      </div>
+    </section>
+    <!-- Back to home end here -->
+    </main>
+
+    <!-- About me start here -->
+    <section class="mb-20">
+      <div class="max-w-[660px] mx-auto px-4">
+        <!-- Title -->
+        <h2 class="text-lg font-bold text-gray-400 mb-6 tracking-wide">ABOUT ME</h2>
+
+        <!-- Content -->
+        <div class="space-y-6 text-gray-800 dark:text-gray-100 text-lg">
+          <p class="leading-relaxed">
+            I’m the kind of person who has a lot of interests.
+          </p>
+
+          <p class="leading-relaxed text-gray-400">
+            Japanese things, Dota2, Formula 1, and a bowl of Indomie Ayam Bawang.
+            Holds a Computer Science degree from Binus University. 
+            Combining tech and design expertise to build innovative products. よろしくお願いします。
+          </p>
+
+          <!-- Social Links -->
+          <div class="pt-4">
+            <a href="mailto:haylogalih@gmail.com" target="_blank" class="inline-flex w-[67px] items-center justify-center gap-1 mr-10 text-gray-800 dark:text-gray-100 hover:text-gray-900 dark:hover:text-gray-100 hover:font-bold transition">Email <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a href="https://www.linkedin.com/in/galihputra26/" target="_blank" class="inline-flex w-[94px] items-center justify-center gap-1 mr-10 text-gray-800 dark:text-gray-100 hover:text-gray-900 dark:hover:text-gray-100 hover:font-bold transition">LinkedIn <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a href="https://medium.com/@galihputra26" target="_blank" class="inline-flex w-[90px] items-center justify-center gap-1 mr-10 text-gray-800 dark:text-gray-100 hover:text-gray-900 dark:hover:text-gray-100 hover:font-bold transition">Medium <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+            <a href="https://drive.google.com/file/d/1Uh56GByjJD8-_PgfkO_Wi6x4qKpPMmUJ/view?usp=sharing" target="_blank" class="inline-flex w-[91px] items-center justify-center gap-1 text-gray-800 dark:text-gray-100 hover:text-gray-900 dark:hover:text-gray-100 hover:font-bold transition">Resume <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- About me end here -->
+
+    <script src="/assets/js/theme.js"></script>
+    <script src="/assets/js/scroll.js"></script>
+  </body>
+</html>
