@@ -11,6 +11,16 @@
         if (dark) document.documentElement.classList.add('dark');
       })();
     </script>
+    <script>
+      // This case study is client-confidential. A direct visit bounces to the
+      // password gate unless it has already been unlocked, so knowing the URL is
+      // not enough to read it. Runs before paint, so the content never flashes.
+      (function () {
+        if (localStorage.getItem('unlocked') !== 'true') {
+          window.location.replace('/password.html?next=/work/telkomsel-b2b.html');
+        }
+      })();
+    </script>
     <title>Telkomsel B2B Platform — Galih, UX Designer</title>
     <meta name="description" content="Unified Telkomsel's WEB2SMS and B2B2C services into one platform, simplifying package applications and streamlining daily operations." />
     <link rel="icon" href="../assets/images/favicon.png" type="image/x-icon">
