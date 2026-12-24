@@ -59,11 +59,18 @@ html.dark {
 }
 
 /* Links and Text Formatting */
-.ghost-content a {
+/* Body links read as the surrounding text: bold and underlined, never blue. On hover
+   they darken; in dark mode they lighten instead, since darker is the wrong direction
+   against a dark page. A plain :hover rule, not Tailwind's hover: utility, which Tailwind
+   wraps in @media (hover: hover) and which therefore never fires on touch. Used by
+   .ghost-content in blog posts and by .prose-link in the case studies. */
+.ghost-content a,
+.prose-link {
   @apply font-bold underline;
   color: inherit;
 }
-.ghost-content a:hover {
+.ghost-content a:hover,
+.prose-link:hover {
   @apply text-gray-950 dark:text-white;
 }
 .ghost-content strong {

@@ -768,9 +768,6 @@
   .text-white {
     color: var(--color-white);
   }
-  .underline {
-    text-decoration-line: underline;
-  }
   .placeholder-gray-400 {
     &::placeholder {
       color: var(--color-gray-400);
@@ -890,13 +887,6 @@
     &:hover {
       @media (hover: hover) {
         color: var(--color-gray-900);
-      }
-    }
-  }
-  .hover\:text-gray-950 {
-    &:hover {
-      @media (hover: hover) {
-        color: var(--color-gray-950);
       }
     }
   }
@@ -1077,15 +1067,6 @@
       }
     }
   }
-  .dark\:hover\:text-white {
-    &:where(.dark, .dark *) {
-      &:hover {
-        @media (hover: hover) {
-          color: var(--color-white);
-        }
-      }
-    }
-  }
   .\[\.is-scrolled_\&\]\:h-\[40px\] {
     .is-scrolled & {
       height: 40px;
@@ -1194,13 +1175,13 @@ html.dark {
 .ghost-content li {
   margin-bottom: calc(var(--spacing) * 2);
 }
-.ghost-content a {
+.ghost-content a, .prose-link {
   --tw-font-weight: var(--font-weight-bold);
   font-weight: var(--font-weight-bold);
   text-decoration-line: underline;
   color: inherit;
 }
-.ghost-content a:hover {
+.ghost-content a:hover, .prose-link:hover {
   color: var(--color-gray-950);
   &:where(.dark, .dark *) {
     color: var(--color-white);
