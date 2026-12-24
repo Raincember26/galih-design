@@ -1191,6 +1191,9 @@ html.dark {
   &:where(.dark, .dark *) {
     color: var(--color-gray-400);
   }
+  &:where(.dark, .dark *) {
+    text-decoration-thickness: auto;
+  }
 }
 .ghost-content strong {
   --tw-font-weight: var(--font-weight-semibold);

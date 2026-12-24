@@ -71,7 +71,7 @@ html.dark {
 }
 .ghost-content a:hover,
 .prose-link:hover {
-  @apply text-black dark:text-gray-400 decoration-2 transition-colors duration-300;
+  @apply text-black dark:text-gray-400 decoration-2 dark:decoration-auto transition-colors duration-300;
 }
 .ghost-content strong {
   @apply font-semibold;
