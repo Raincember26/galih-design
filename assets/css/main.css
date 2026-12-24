@@ -60,9 +60,10 @@ html.dark {
 
 /* Links and Text Formatting */
 /* Body links read as the surrounding text: bold and underlined, never blue. On hover
-   they darken; in dark mode they lighten instead, since darker is the wrong direction
-   against a dark page. A plain :hover rule, not Tailwind's hover: utility, which Tailwind
-   wraps in @media (hover: hover) and which therefore never fires on touch. Used by
+   they take the same muted gray-400 the case-study tagline and meta row use at the top
+   of every page, and that gray carries no dark variant, so the hover reads identically
+   in both themes. A plain :hover rule, not Tailwind's hover: utility, which Tailwind
+   wraps in @media (hover: hover) and which therefore never fires on touch. Shared by
    .ghost-content in blog posts and by .prose-link in the case studies. */
 .ghost-content a,
 .prose-link {
@@ -71,7 +72,7 @@ html.dark {
 }
 .ghost-content a:hover,
 .prose-link:hover {
-  @apply text-black dark:text-gray-400 decoration-2 dark:decoration-auto transition-colors duration-300;
+  @apply text-gray-400 transition-colors duration-300;
 }
 .ghost-content strong {
   @apply font-semibold;
