@@ -63,6 +63,9 @@ html.dark {
   @apply font-bold underline;
   color: inherit;
 }
+.ghost-content a:hover {
+  @apply text-gray-950 dark:text-white;
+}
 .ghost-content strong {
   @apply font-semibold;
 }
