@@ -1180,17 +1180,10 @@ html.dark {
   margin-bottom: calc(var(--spacing) * 2);
 }
 .ghost-content a {
-  color: var(--color-blue-500);
-  &:hover {
-    @media (hover: hover) {
-      color: var(--color-blue-800);
-    }
-  }
-  &:hover {
-    @media (hover: hover) {
-      text-decoration-line: underline;
-    }
-  }
+  --tw-font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-bold);
+  text-decoration-line: underline;
+  color: inherit;
 }
 .ghost-content strong {
   --tw-font-weight: var(--font-weight-semibold);
